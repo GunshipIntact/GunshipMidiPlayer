@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/icon.png" alt="Gunship MIDI Player icon" width="128"></p>
+
 # Gunship MIDI Player
 
 Plays MIDI songs on Genshin Impact's in-game instruments by pressing the right keys for you. It supports every instrument in the game, arranges songs so they sound good on each one, and has a music-player style library with playlists, themes and per-song settings.
