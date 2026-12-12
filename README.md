@@ -10,13 +10,19 @@ Gunship MIDI Player is a rebuild of [Genshin Lyre MIDI Player](https://github.co
 
 ![Gunship MIDI Player](docs/images/player.png)
 
-## Screenshots
+<a id="screenshots"></a>
+<details>
+<summary><h2>Screenshots</h2></summary>
 
 | Customize | Song settings | Settings |
 | --- | --- | --- |
 | ![Customize panel](docs/images/customize.png) | ![Song settings dialog](docs/images/song-settings.png) | ![Settings page](docs/images/settings.png) |
 
-## Install and play
+</details>
+
+<a id="install-and-play"></a>
+<details>
+<summary><h2>Install and play</h2></summary>
 
 1. Install the **[.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)**, once. If it's missing, the program shows a link to it when you open it.
 2. Download `GunshipMidiPlayer_..._win-x64.zip` from the [latest release][latest] and unzip it anywhere.
@@ -33,7 +39,11 @@ Gunship MIDI Player is a rebuild of [Genshin Lyre MIDI Player](https://github.co
 
 Press **Esc** to stop and **Shift+Enter** to resume, even while Genshin is in front. Both keys can be changed in Settings.
 
-## Features
+</details>
+
+<a id="features"></a>
+<details>
+<summary><h2>Features</h2></summary>
 
 - **Every instrument:** Windsong Lyre, Floral Zither, Vintage Lyre, Leaping Spirit Piano, Harmonic Keys, Ukulele, Lingering Euphonia, Nightwind Horn and Vodyanitsa.
 - **Settings for each song:** instrument, key, transpose, speed, hold mode and merge notes. Key, transpose and speed are remembered separately for each instrument, so switching a song's instrument brings back what it had on that one. New songs open a settings dialog, and **Auto key** picks the key that fits the instrument best. To change a key by hand, use the arrows or click the key (e.g. D3) and type a new one (e.g. C#3 or Eb4).
@@ -50,7 +60,11 @@ Press **Esc** to stop and **Shift+Enter** to resume, even while Genshin is in fr
 - **Privacy:** "Hide file locations" (on by default) shows only song names, and error messages write your user folder as `%USERPROFILE%`, so screenshots don't show your Windows user name.
 - **Update check:** Settings says whether a newer version is out.
 
-## What's new compared to the original
+</details>
+
+<a id="whats-new-compared-to-the-original"></a>
+<details>
+<summary><h2>What's new compared to the original</h2></summary>
 
 The original player was made for the Windsong Lyre in 2021–2022. Here's how it compares with this version.
 
@@ -74,7 +88,11 @@ The original player was made for the Windsong Lyre in 2021–2022. Here's how it
 | Saved library and settings | Lost after an update or a moved exe | Kept in `%LocalAppData%\GunshipMidiPlayer` |
 | Test mode, start timer, MIDI input device, transition style | Included | Removed |
 
-## Instruments
+</details>
+
+<a id="instruments"></a>
+<details>
+<summary><h2>Instruments</h2></summary>
 
 The key layouts and the details are in [How it works](docs/how-it-works.md).
 
@@ -98,17 +116,29 @@ Nine instruments in four groups. Instruments in a group use the same keys and pl
 
 The Lingering Euphonia, Ukulele and Vintage Lyre can't play every note of a song, so the player arranges songs for them the way a musician would: the melody on top, a bass note on chord changes, and the purple chord key only when the harmony really changes. On the other instruments, songs are moved by whole octaves so every note lands on a key.
 
-## Can this get me banned?
+</details>
+
+<a id="can-this-get-me-banned"></a>
+<details>
+<summary><h2>Can this get me banned?</h2></summary>
 
 Use it at your own risk. This is a third-party tool that sends key presses to the game. HoYoverse hasn't approved it, and Genshin Impact's terms of service don't allow third-party software that automates the game. As far as we know, people haven't been banned for playing music this way, but we can't promise that. To be safe:
 - Use it only for the in-game instruments.
 - Don't use it to spam keys or to annoy other players.
 
-## Build it yourself
+</details>
+
+<a id="build-it-yourself"></a>
+<details>
+<summary><h2>Build it yourself</h2></summary>
 
 You only need this if you want to change the code. Players should use the [release][latest]. The steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Credits and sources
+</details>
+
+<a id="credits-and-sources"></a>
+<details>
+<summary><h2>Credits and sources</h2></summary>
 
 - **[sabihoshi](https://github.com/sabihoshi)** made the original [Genshin Lyre MIDI Player](https://github.com/sabihoshi/GenshinLyreMidiPlayer), which this project is built on.
 - The original credits: [ianespana](https://github.com/ianespana)'s [ShawzinBot](https://github.com/ianespana/ShawzinBot) (inspiration), [yoroshikun](https://github.com/yoroshikun)'s [Flutter Genshin Lyre Auto Player](https://github.com/yoroshikun/flutter_genshin_lyre_player) (history and design ideas), and [Lantua](https://github.com/lantua) (music theory help).
@@ -120,11 +150,17 @@ You only need this if you want to change the code. Players should use the [relea
 
 See [CHANGELOG.md](CHANGELOG.md) for the full list of changes in each version.
 
-## License and legal
+</details>
+
+<a id="license-and-legal"></a>
+<details>
+<summary><h2>License and legal</h2></summary>
 
 - This project is under the [MIT License](LICENSE). It keeps sabihoshi's original copyright notice, as the MIT license requires.
 - Genshin Impact, its instruments and all related names and art are trademarks and copyright of COGNOSPHERE PTE. LTD. (HoYoverse) and miHoYo Co., Ltd. This project is a fan-made tool. It is not affiliated with or endorsed by HoYoverse or miHoYo.
 - MIDI files belong to their authors. Only play songs you have the right to use.
 - The software is provided "as is", without warranty of any kind (see the license).
+
+</details>
 
 [latest]: https://github.com/GunshipIntact/GunshipLyreMidiPlayer/releases/latest
