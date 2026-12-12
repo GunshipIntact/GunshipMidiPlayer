@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an idea or a new instrument
+labels: [ enhancement ]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should the program do, and why would it help?
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: For a new instrument, a screenshot of its in-game keys is very helpful.

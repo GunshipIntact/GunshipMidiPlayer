@@ -1,0 +1,80 @@
+﻿<Application
+    x:Class="GunshipLyreMidiPlayer.WPF.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:s="https://github.com/canton7/Stylet"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:modern="http://schemas.modernwpf.com/2019"
+    xmlns:wpf="clr-namespace:GunshipLyreMidiPlayer.WPF">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+
+                <s:ApplicationLoader>
+                    <s:ApplicationLoader.Bootstrapper>
+                        <wpf:Bootstrapper />
+                    </s:ApplicationLoader.Bootstrapper>
+                </s:ApplicationLoader>
+
+	            <modern:ThemeResources />
+	            <modern:XamlControlsResources />
+	            <modern:IntellisenseResources Source="/ModernWpf;component/DesignTime/DesignTimeResources.xaml" />
+
+	            <ui:ThemesDictionary Theme="Dark" />
+	            <ui:ControlsDictionary />
+
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style TargetType="modern:SimpleStackPanel">
+                <Setter Property="Spacing" Value="10" />
+                <Style.Resources>
+                    <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                        <Setter Property="MinWidth" Value="200" />
+                    </Style>
+                    <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                        <Setter Property="MinWidth" Value="200" />
+                    </Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Style.Triggers>
+                            <Trigger Property="IsHitTestVisible" Value="False">
+                                <Setter Property="Foreground" Value="Gray" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Style.Resources>
+            </Style>
+            
+            <!-- Round on/off chip, used for the quick Notes toggles under the paintbrush -->
+            <Style x:Key="QuickPill" TargetType="ToggleButton">
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border x:Name="Chip" CornerRadius="14" Padding="10,5" BorderThickness="1"
+                                    Background="#40000000" BorderBrush="#60FFFFFF">
+                                <ContentPresenter VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Chip" Property="Background" Value="{DynamicResource SystemControlHighlightAccentBrush}" />
+                                    <Setter TargetName="Chip" Property="BorderBrush" Value="#30FFFFFF" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Chip" Property="Opacity" Value="0.85" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+	        <Style TargetType="modern:NumberBox">
+                <Setter Property="Minimum" Value="0" />
+                <Setter Property="SpinButtonPlacementMode" Value="Compact" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

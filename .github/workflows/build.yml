@@ -1,0 +1,27 @@
+name: Build
+
+# Checks that the program still builds for every push and pull request.
+# Releases are made by release.yml when a version tag is pushed.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Build
+      run: dotnet build GunshipLyreMidiPlayer.sln -c Release

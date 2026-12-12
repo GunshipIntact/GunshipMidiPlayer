@@ -1,170 +1,128 @@
-# 【 Genshin 原神 Windsong Lyre MIDI Auto Player 】
+# Gunship MIDI Player
 
-A MIDI to key player for Genshin Impact's Windsong Lyre, Floral Zither, Vintage Lyre, and Guitar made using C# and WPF using Windows Mica design. If you enjoyed this project, consider [contributing](#contributing) or 🌟 starring the repository. Thank you~
+Plays MIDI songs on Genshin Impact's in-game instruments by pressing the right keys for you. It supports every instrument in the game, arranges songs so they sound good on each one, and has a music-player style library with playlists, themes and per-song settings.
 
-## **[Download latest version][latest]** [![GitHub all releases](https://img.shields.io/github/downloads/sabihoshi/GenshinLyreMidiPlayer/total?style=social)][latest] [![GitHub release (latest by date)](https://img.shields.io/github/v/release/sabihoshi/GenshinLyreMidiPlayer)][latest]
+Gunship MIDI Player is a rebuild of [Genshin Lyre MIDI Player](https://github.com/sabihoshi/GenshinLyreMidiPlayer) by [sabihoshi](https://github.com/sabihoshi). See [What's new compared to the original](#whats-new-compared-to-the-original).
 
-![2022-09-14_04-24-19](https://user-images.githubusercontent.com/25006819/190002173-fa8e2b0d-8817-4980-81f1-fb491c584310.png)
+## **[Download the latest version][latest]**
 
-## How to use
+![Gunship MIDI Player](docs/images/player.png)
 
-1. [Download the program][latest] and then run, no need for installation.
-2. Open a .mid file by pressing the open file button at the top left.
-3. Enable the tracks that you want to be played back.
-4. Press play it should automatically switch to Genshin Impact.
-5. Automatically stops playing if you switch to a different window.
+## Screenshots
 
-> If you get a [SmartScreen](https://user-images.githubusercontent.com/25006819/115977864-555d4300-a5ae-11eb-948b-c0139f606a2d.png) popup, click on "More info" and then "Run anyway"
-> The reason this appears is because the application is not signed. Signing costs money which can get very expensive.
+| Customize | Song settings | Settings |
+| --- | --- | --- |
+| ![Customize panel](docs/images/customize.png) | ![Song settings dialog](docs/images/song-settings.png) | ![Settings page](docs/images/settings.png) |
 
-## Features
-![GenshinLyreMidiPlayer WPF_2022-09-14_04-20-22](https://user-images.githubusercontent.com/25006819/190002309-ba67a17d-6b3f-4239-ba73-1e0e05b9ad1b.png)
-* The ability to change the key. By default, it is keyed to C major.
-* You can play multiple tracks of a MIDI file at the same time.
-* You can enable transposing of notes, otherwise it will skip the notes entirely.
-* Written in C# WPF with W11 Mica design.
-* Change the keyboard layout (QWERTZ, AZERTY, DVORAK, etc.)
-* You can test out MIDI files by playing through the speakers.
-* History and Settings are now persisted even if you close the app.
-* You can have the lyre auto play at a specified time. This can be found inside the settings page.
-* [![](https://img.shields.io/badge/v1.10.2-New!-yellow)](https://github.com/sabihoshi/GenshinLyreMidiPlayer/releases/tag/v1.10.2) Filter tracks using the search box.
+## Install and play
+
+1. Install the **[.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)**, once. If it's missing, the program shows a link to it when you open it.
+2. Download `GunshipMidiPlayer_..._win-x64.zip` from the [latest release][latest] and unzip it anywhere.
+3. Open `GunshipLyreMidiPlayer.exe`. No installation is needed.
+4. Add your `.mid` files (button, drag and drop, or a whole folder) and pick the instrument for each song.
+
+   ![Adding songs and picking the instrument](docs/images/step-4-add-songs.png)
+
+5. Open Genshin, take out the instrument, and press play in the player.
+
+   ![Playing in Genshin](docs/images/step-5-play.png)
+
+> **Windows SmartScreen:** the program isn't code-signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+
+Press **Esc** to stop and **Shift+Enter** to resume, even while Genshin is in front. Both keys can be changed in Settings.
 
 ## Instruments
-Pick the instrument in **Settings > Instrument**. Each one uses a different key layout:
 
-| Instrument | Q W E R T Y U | A S D F G H J | Z X C V B N M |
-| --- | --- | --- | --- |
-| Windsong Lyre / Floral Zither | C5 to B5 | C4 to B4 | C3 to B3 |
-| Vintage Lyre | C5 Db5 Eb5 F5 G5 Ab5 Bb5 | C4 D4 Eb4 F4 G4 A4 Bb4 | C3 D3 Eb3 F3 G3 A3 Bb3 |
-| Guitar | Chords: C Dm Em F G Am G7 | C5 to B5 | C4 to B4 |
+The key layouts and the details are in [How it works](docs/how-it-works.md).
 
-**How the guitar plays chords:** MIDI notes in the bass octave (C3 to B3) press the chord keys. The bass note picks the chord built on that note of the C major scale: C → C, D → Dm, E → Em, F → F, G → G, A → Am, B → G7. Notes from C4 to B5 play the single-note rows as usual. If a song has no bass part, no chords are played; if its melody dips into the C3 octave, those notes become chords, so you may want to turn off tracks or change the key.
+Nine instruments in four groups. Instruments in a group use the same keys and play the same way.
 
-**Songs sound out of tune?** The instruments can only play the notes in the table, so a song in another key has notes that get skipped or snapped to a neighbour. Open the song, pick your instrument, then press **Auto key** in Settings. It picks the key and octave where the most notes fit, and shows how many fit. Turn off tracks you don't need (like drums or a second melody) before pressing it.
+- **Three rows of 7:** Floral Zither, Harmonic Keys, Leaping Spirit Piano, Windsong Lyre. Three octaves of plain notes, C3 to B5.
 
-Turn on **Hold notes** in Settings to hold keys for the length of each MIDI note, for instruments that sustain held notes.
+  ![Three rows of 7 key layout](docs/images/instruments/three-rows-of-7.png)
 
-# Piano Sheet [![](https://img.shields.io/badge/v2.1.0.1-New!-yellow)](https://github.com/sabihoshi/GenshinLyreMidiPlayer/releases/tag/v2.1.0.1)
-The first version of the Piano Sheet has been added, this allows you to easily share songs to other people, or for yourself to try. You can change the delimiter as well as the split size, and spacing. This will use the current keyboard layout that you have chosen.
+- **Two rows of 7:** Nightwind Horn, Vodyanitsa. Two octaves of plain notes, C3 to B4. The bottom row isn't used.
 
-![GenshinLyreMidiPlayer WPF_2022-09-14_04-27-50](https://user-images.githubusercontent.com/25006819/190002764-b5a74b2c-2402-462f-b35e-70ab4c45b5ec.gif)
+  ![Two rows of 7 key layout](docs/images/instruments/two-rows-of-7.png)
 
-### Media Controls
-You can now control the Lyre natively by using your media controls that some keyboards have as special function keys. This integrates with other music applications as well.
+- **Chord keyboards:** Lingering Euphonia, Ukulele. Two rows of notes plus a purple row of chord keys.
 
-![2021-05-04_13-25-52](https://user-images.githubusercontent.com/25006819/116963753-5132d300-acdc-11eb-85f8-e455928f8369.png)
+  ![Chord keyboard key layout](docs/images/instruments/chord-keyboards.png)
 
-### Play using your own MIDI Input Device
-If you have your own MIDI instrument, this will let you play directly to the Genshin Lyre. This lets you play directly without using a MIDI file.
+- **Flat-key lyre:** Vintage Lyre. Three rows of 7 with flat (b) keys.
 
-### Playlist Controls & History
-A playlist allows you to play songs continuously without having to open a new file after a song has finished.
+  ![Vintage Lyre key layout](docs/images/instruments/flat-key-lyre.png)
 
-![2022-09-14_04-28-38](https://user-images.githubusercontent.com/25006819/190002884-17fc502c-5235-42c9-9283-3703328a63ea.png)
+The Lingering Euphonia, Ukulele and Vintage Lyre can't play every note of a song, so the player arranges songs for them the way a musician would: the melody on top, a bass note on chord changes, and the purple chord key only when the harmony really changes. On the other instruments, songs are moved by whole octaves so every note lands on a key.
 
-### Hold notes & Merge nearby notes
-  - You can set the player to hold sustained notes (does not really make a difference. Off by default.)
-  - Some songs sound better when nearby notes are merged see [#4](https://github.com/sabihoshi/GenshinLyreMidiPlayer/issues/4) for an example
+## Features
 
-### Light Mode
-You can set the player to light mode/dark mode (uses your system's theme by default.)
+- **Every instrument:** Windsong Lyre, Floral Zither, Vintage Lyre, Leaping Spirit Piano, Harmonic Keys, Ukulele, Lingering Euphonia, Nightwind Horn and Vodyanitsa.
+- **Settings for each song:** instrument, key, transpose, speed, hold mode and merge notes. Key, transpose and speed are remembered separately for each instrument, so switching a song's instrument brings back what it had on that one. New songs open a settings dialog, and **Auto key** picks the key that fits the instrument best. To change a key by hand, use the arrows or click the key (e.g. D3) and type a new one (e.g. C#3 or Eb4).
+- **Speed:** 0.25x steps or any typed value, saved per song.
+- **Hold notes:** tap every note, hold like the MIDI, or hold for a fixed time.
+- **Library and playlists:** a Spotify-style layout with a playlists column and a now-playing bar. A song can be in several playlists. Reorder songs and playlists by dragging, select several with a drag, and sort by any column. Click a playlist's name on its banner to rename it, All songs included.
+- **Looks:** 7 colour palettes, including a Custom one with an Office-style colour picker and a pipette that copies any colour in the window. Each playlist can have its own look with three pictures (top banner, song list, playlists column), each with its own opacity slider.
+- **Focus:** if you click away from Genshin, the player can jump back to Genshin (default), pause until you return, or keep playing (experimental).
+- **Always on top:** on by default; the pin icon turns it off.
+- **Global hotkeys:** Esc stops and Shift+Enter resumes, both changeable.
+- **Windows media pop-up:** play, pause, next and previous from the media keys and the Windows volume pop-up.
+- **Piano sheet:** turns a song into key letters you can share.
+- **Keyboard layouts:** QWERTY, QWERTZ, AZERTY, DVORAK and Colemak.
+- **Privacy:** "Hide file locations" (on by default) shows only song names, and error messages write your user folder as `%USERPROFILE%`, so screenshots don't show your Windows user name.
+- **Update check:** Settings says whether a newer version is out.
 
-![GenshinLyreMidiPlayer WPF_2022-09-14_04-29-00](https://user-images.githubusercontent.com/25006819/190002946-e43658c1-cf3a-469d-9ab5-a166f34f673c.png)
+## What's new compared to the original
 
-### Mini Mode
-You can resize the player as small as you want and it should close the panels accordingly.
+The original player was made for the Windsong Lyre in 2021–2022. Here's how it compares with this version.
 
-![GenshinLyreMidiPlayer WPF_2022-09-14_04-21-55](https://user-images.githubusercontent.com/25006819/190002986-aabb84df-924f-48fc-9354-573635dc2551.png)
+| Area | Original (4.0.5) | Gunship MIDI Player 1.0 |
+| --- | --- | --- |
+| Instruments | Windsong Lyre, Floral Zither, Vintage Lyre | 9: adds Ukulele, Lingering Euphonia, Nightwind Horn, Vodyanitsa, Leaping Spirit Piano and Harmonic Keys |
+| Purple chord keys | Not supported | Used on the Euphonia and Ukulele |
+| Vintage Lyre W and E keys | Played D5 and E5 (wrong) | Play Db5 and Eb5 |
+| Notes out of range | Skipped, or shifted a semitone | Moved by whole octaves onto a key |
+| Arranging | Every note played as written | Melody, bass and chords for the Euphonia, Ukulele and Vintage Lyre |
+| Key | One key for every song | Per song, Auto key, typed keys like C#3, remembered per instrument |
+| Speed | Preset speeds | 0.25x steps or any typed value, saved per song |
+| Hold notes | On or off | Tap, like the MIDI, or a fixed time |
+| Library and playlists | History list and one playlist | Library, your own playlists, drag to reorder, sort by column |
+| Looks | Light or dark | 7 palettes plus custom colours, a look per playlist with 3 pictures |
+| Focus (leaving Genshin) | Playback stops | Jump back to Genshin, pause, or keep playing |
+| Hotkeys | None | Esc stops, Shift+Enter resumes, both changeable |
+| Always on top | None | On by default; turn it off with the pin icon or in Settings |
+| Windows media pop-up | Windows SDK package (25 MB) | Small built-in bridge |
+| Download size | About 200 MB | About 22 MB, with the .NET 10 Desktop Runtime installed once |
+| Saved library and settings | Lost after an update or a moved exe | Kept in `%LocalAppData%\GunshipMidiPlayer` |
+| Test mode, start timer, MIDI input device, transition style | Included | Removed |
 
-## Upcoming
-* Drag and drop MIDI files into the player.
+## Can this get me banned?
 
-## About
+Use it at your own risk. This is a third-party tool that sends key presses to the game. HoYoverse hasn't approved it, and Genshin Impact's terms of service don't allow third-party software that automates the game. As far as we know, people haven't been banned for playing music this way, but we can't promise that. To be safe:
+- Use it only for the in-game instruments.
+- Don't use it to spam keys or to annoy other players.
 
-### What are MIDI files?
-MIDI files (.mid) is a set of instructions that play various instruments on what are called tracks. You can enable specific tracks that you want it to play. It converts the notes on the track into the keyboard inputs in Genshin Impact. Currently it is tuned to C major.
+## Build it yourself
 
-### Can this get me banned?
-The short answer is that it's uncertain. I have used this in development with my own account for a week now and so far, I have not gotten banned. But use it at your own risk. Do not play songs that will spam the keyboard, listen to the MIDI file first and make sure to play only one instrument so that the tool doesn't spam keyboard inputs. [Here is miHoYo's response](https://genshin.mihoyo.com/en/news/detail/5763) to using 3rd party tools.
+You only need this if you want to change the code. Players should use the [release][latest]. The steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-# Contributing
-When contributing to this repository, please first discuss the change you wish to make via issue, email (sabihoshi.dev@gmail.com), or any other method with me or the maintainers of this repository before making a change.
+## Credits and sources
 
-This project has a [Code of Conduct](CODE_OF_CONDUCT.md), please follow it in all your interactions with the project.
+- **[sabihoshi](https://github.com/sabihoshi)** made the original [Genshin Lyre MIDI Player](https://github.com/sabihoshi/GenshinLyreMidiPlayer), which this project is built on.
+- The original credits: [ianespana](https://github.com/ianespana)'s [ShawzinBot](https://github.com/ianespana/ShawzinBot) (inspiration), [yoroshikun](https://github.com/yoroshikun)'s [Flutter Genshin Lyre Auto Player](https://github.com/yoroshikun/flutter_genshin_lyre_player) (history and design ideas), and [Lantua](https://github.com/lantua) (music theory help).
+- Sources for the instrument ranges:
+  - the in-game key layouts;
+  - the StarryCosmosPiano soundfont notes (Ukulele and Lingering Euphonia pitch ranges);
+  - the [Jed556/AutoMidiPlayer](https://github.com/Jed556/AutoMidiPlayer) wiki (Nightwind Horn range). Only information was used from it, no code.
+- Libraries: [DryWetMIDI](https://github.com/melanchall/drywetmidi), [ModernWPF](https://github.com/Kinnara/ModernWpf), [WPF UI](https://github.com/lepoco/wpfui), [Stylet](https://github.com/canton7/Stylet), [InputSimulator](https://github.com/michaelnoonan/inputsimulator), [Fody/PropertyChanged](https://github.com/Fody/PropertyChanged), [Entity Framework Core and SQLite](https://github.com/dotnet/efcore), [Humanizer](https://github.com/Humanizr/Humanizer) and [.NET](https://github.com/dotnet). Their licenses are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-## Pull Request Process
+See [CHANGELOG.md](CHANGELOG.md) for the full list of changes in each version.
 
-1. Do not include the build itself where the project is cleaned using `dotnet clean`.
-2. Update the README.md with details of changes to the project, new features, and others that are applicable.
-3. Increase the version number of the project and the README.md to the new version that this
-   Pull Request would represent. The versioning scheme we use is [SemVer](http://semver.org/).
-4. You may merge the Pull Request in once you have the the approval of the maintainers.
+## License and legal
 
-## Build
-If you just want to run the program, there are precompiled releases that can be found in [here](https://github.com/sabihoshi/GenshinLyreMidiPlayer/releases).
-### Requirements
-* [Git](https://git-scm.com) for cloning the project
-* [.NET 6.0](https://dotnet.microsoft.com/download) SDK
+- This project is under the [MIT License](LICENSE). It keeps sabihoshi's original copyright notice, as the MIT license requires.
+- Genshin Impact, its instruments and all related names and art are trademarks and copyright of COGNOSPHERE PTE. LTD. (HoYoverse) and miHoYo Co., Ltd. This project is a fan-made tool. It is not affiliated with or endorsed by HoYoverse or miHoYo.
+- MIDI files belong to their authors. Only play songs you have the right to use.
+- The software is provided "as is", without warranty of any kind (see the license).
 
-#### Publish a single binary for Windows
-```bat
-git clone https://github.com/sabihoshi/GenshinLyreMidiPlayer.git
-cd GenshinLyreMidiPlayer
-
-dotnet publish GenshinLyreMidiPlayer.WPF -r win-x64 ^
-               -c Release --self-contained false -p:PublishSingleFile=true
-```
-> For other runtimes, visit the [RID Catalog](https://docs.microsoft.com/en-us/dotnet/core/rid-catalog) and change the runtime value.
-
-#### Build the project (not necessary if you published)
-```bat
-git clone https://github.com/sabihoshi/GenshinLyreMidiPlayer.git
-cd GenshinLyreMidiPlayer
-
-dotnet build
-```
-
-#### Publish the project using defaults
-```bat
-git clone https://github.com/sabihoshi/GenshinLyreMidiPlayer.git
-cd GenshinLyreMidiPlayer
-
-dotnet publish
-```
-
-### Notes
-If you want to build using the [.Net Core 3.1 SDK](https://dotnet.microsoft.com/download), you need to make a few changes to the project files.
-
-#### Target Framework
-Change the `TargetFramework` of both projects into `netcoreapp3.1`.
-```diff
-- <TargetFramework>net6.0-windows10.0.22621.0</TargetFramework>
-+ <TargetFramework>netcoreapp3.1</TargetFramework>
-```
-
-#### Project SDK
-Change the Project SDK of `GenshinLyreMidiPlayer.WPF.csproj` into `Microsoft.NET.Sdk.WindowsDesktop`.
-```diff
-- <Project Sdk="Microsoft.NET.Sdk">
-+ <Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
-```
-
-#### Language Version
-Change the `LangVersion` of both projects into `preview`.
-```diff
-- <LangVersion>latest</LangVersion>
-+ <LangVersion>preview</LangVersion>
-```
-
-# Special Thanks
-* Credits to [ianespana](https://github.com/ianespana) and their project **[ShawzinBot](https://github.com/ianespana/ShawzinBot)** where most of the inspiration comes from.
-* Credits to [yoroshikun](https://github.com/yoroshikun) and their project **[Flutter Genshin Lyre Auto Player](https://github.com/yoroshikun/flutter_genshin_lyre_player)** for giving ideas such as history and fluent design.
-* **[Lantua](https://github.com/lantua)** for explaining to me music theory; what octaves, transposition, keys, and scales are.
-
-# License
-* This project is under the [MIT](LICENSE.md) license.
-* All rights reserved by © miHoYo Co., Ltd. This project is not affiliated nor endorsed by miHoYo. Genshin Impact™ and other properties belong to their respective owners.
-* This project uses third-party libraries or other resources that may be
-distributed under [different licenses](THIRD-PARTY-NOTICES.md).
-
-[latest]: https://github.com/sabihoshi/GenshinLyreMidiPlayer/releases/latest
+[latest]: https://github.com/GunshipIntact/GunshipLyreMidiPlayer/releases/latest

@@ -1,0 +1,40 @@
+name: Release on tag
+
+# Pushing a tag such as v1.0 builds the program on GitHub and attaches a ready-to-run zip
+# to a release with the same name. Nobody needs to build anything on their own PC.
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Publish
+      run: dotnet publish src/GunshipLyreMidiPlayer.WPF -c Release -o .\portable
+
+    - name: Zip release
+      shell: bash
+      run: 7z a "GunshipMidiPlayer_${GITHUB_REF_NAME}_win-x64.zip" ./portable/* -mx9
+
+    - name: Create release
+      uses: ncipollo/release-action@v1
+      with:
+        allowUpdates: true
+        omitBodyDuringUpdate: true
+        omitNameDuringUpdate: true
+        artifacts: GunshipMidiPlayer_${{ github.ref_name }}_win-x64.zip
+        artifactContentType: application/zip
+        token: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,445 @@
+﻿<UserControl
+    x:Class="GunshipLyreMidiPlayer.WPF.Views.SettingsPageView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" mc:Ignorable="d"
+
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:modern="http://schemas.modernwpf.com/2019"
+
+    xmlns:s="https://github.com/canton7/Stylet"
+    xmlns:theme="clr-namespace:GunshipLyreMidiPlayer.WPF.ModernWPF.Theme"
+    xmlns:core="clr-namespace:GunshipLyreMidiPlayer.WPF.Core"
+    xmlns:viewModels="clr-namespace:GunshipLyreMidiPlayer.WPF.ViewModels"
+    xmlns:properties="clr-namespace:GunshipLyreMidiPlayer.Data.Properties;assembly=GunshipLyreMidiPlayer.Data"
+
+    d:DataContext="{d:DesignInstance Type=viewModels:SettingsPageViewModel}">
+    <UserControl.Resources>
+        <theme:AppThemeConverter x:Key="AppThemeConverter" />
+        <properties:Settings x:Key="Settings" />
+
+        <!-- A row of buttons where one is selected (speed, hold mode, palette) -->
+        <Style x:Key="PillList" TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="Margin" Value="0,0,6,6" />
+                        <Setter Property="Padding" Value="12,6" />
+                        <Setter Property="MinWidth" Value="56" />
+                        <Setter Property="HorizontalContentAlignment" Value="Center" />
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer>
+        <modern:SimpleStackPanel>
+            <!-- Page picture -->
+            <Border Height="140" CornerRadius="8" ClipToBounds="True"
+                    Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
+                <Grid>
+                    <Image Source="{Binding BannerImage}" Stretch="UniformToFill" />
+                    <TextBlock Text="Settings" FontSize="36" FontWeight="Bold" Margin="20,0,0,16"
+                               VerticalAlignment="Bottom" />
+                    <modern:SimpleStackPanel Orientation="Horizontal" Spacing="6" Margin="10"
+                                             HorizontalAlignment="Right" VerticalAlignment="Top">
+                        <!-- Paintbrush: opens the Customize panel (colours, font, pictures) -->
+                        <Button s:View.ActionTarget="{Binding AppSettings}" Command="{s:Action ToggleCustomize}"
+                                ToolTip="Customize colours, font and pictures">
+                            <ui:FontIcon Glyph="&#xE771;" FontFamily="Segoe MDL2 Assets" />
+                        </Button>
+                    </modern:SimpleStackPanel>
+                </Grid>
+            </Border>
+
+            <GroupBox Header="Window &amp; controls">
+                <modern:SimpleStackPanel>
+                    <modern:ToggleSwitch Header="Keep the player on top of other windows" IsOn="{Binding AlwaysOnTop}" />
+
+                    <modern:SimpleStackPanel Orientation="Horizontal">
+                        <TextBox
+                            modern:ControlHelper.Header="Stop playing"
+                            IsReadOnly="True" Text="{Binding StopHotkeyText, Mode=OneWay}"
+                            ToolTip="Click, then press the new keys"
+                            GotKeyboardFocus="{s:Action StartRecordingStop}"
+                            LostKeyboardFocus="{s:Action StopRecordingHotkey}"
+                            PreviewKeyDown="{s:Action RecordHotkey}" />
+                        <TextBox
+                            modern:ControlHelper.Header="Resume playing"
+                            IsReadOnly="True" Text="{Binding ResumeHotkeyText, Mode=OneWay}"
+                            ToolTip="Click, then press the new keys"
+                            GotKeyboardFocus="{s:Action StartRecordingResume}"
+                            LostKeyboardFocus="{s:Action StopRecordingHotkey}"
+                            PreviewKeyDown="{s:Action RecordHotkey}" />
+                    </modern:SimpleStackPanel>
+                    <TextBlock TextWrapping="Wrap" Opacity="0.7"
+                               Text="These keys work from any window, even while Genshin is selected. Click a box, then press the new keys." />
+
+                    <modern:SimpleStackPanel Spacing="4">
+                        <TextBlock Text="When you click another window while a song plays" />
+                        <ListBox
+                            Style="{StaticResource PillList}"
+                            ItemsSource="{x:Static viewModels:SettingsPageViewModel.FocusModeNames}"
+                            SelectedItem="{Binding SelectedFocusMode}"
+                            DisplayMemberPath="Value" />
+                        <TextBlock TextWrapping="Wrap" Opacity="0.7" Text="{Binding FocusModeHelp}" />
+                    </modern:SimpleStackPanel>
+                </modern:SimpleStackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Song playing now: instrument &amp; key">
+                <modern:SimpleStackPanel>
+                    <modern:SimpleStackPanel Orientation="Horizontal">
+                        <modern:SimpleStackPanel Spacing="4">
+                            <TextBlock Text="Instrument" />
+                            <ComboBox
+                                ItemsSource="{Binding Instruments}"
+                                SelectedItem="{Binding SelectedInstrument}"
+                                DisplayMemberPath="Value">
+                                <ComboBox.GroupStyle>
+                                    <GroupStyle>
+                                        <GroupStyle.HeaderTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                                           Opacity="0.7" Margin="10,8,0,2" />
+                                            </DataTemplate>
+                                        </GroupStyle.HeaderTemplate>
+                                    </GroupStyle>
+                                </ComboBox.GroupStyle>
+                            </ComboBox>
+                        </modern:SimpleStackPanel>
+
+                        <modern:SimpleStackPanel Spacing="4">
+                            <TextBlock Text="Keyboard layout" />
+                            <ComboBox
+                                ItemsSource="{x:Static core:Keyboard.LayoutNames}"
+                                SelectedItem="{Binding SelectedLayout}"
+                                SelectedIndex="{Binding Default.SelectedLayout, Source={StaticResource Settings}}"
+                                DisplayMemberPath="Value" />
+                        </modern:SimpleStackPanel>
+                    </modern:SimpleStackPanel>
+
+                    <modern:SimpleStackPanel Orientation="Horizontal">
+                        <modern:NumberBox
+                            Header="{Binding Key}" Value="{Binding KeyOffset}"
+                            Minimum="{Binding MinOffset}" Maximum="{Binding MaxOffset}" />
+
+                        <Button
+                            VerticalAlignment="Bottom"
+                            Command="{s:Action AutoKey}"
+                            ToolTip="Pick the key and octave that fit the selected instrument best">
+                            Auto key
+                        </Button>
+
+                        <TextBlock
+                            VerticalAlignment="Bottom" Margin="8,0,0,6"
+                            Text="{Binding AutoKeyResult}" />
+                    </modern:SimpleStackPanel>
+
+                    <modern:SimpleStackPanel Spacing="4">
+                        <TextBlock Text="Notes outside the instrument's range" />
+                        <ComboBox
+                            HorizontalAlignment="Left"
+                            ItemsSource="{x:Static viewModels:SettingsPageViewModel.TransposeNames}"
+                            SelectedItem="{Binding Transpose}"
+                            DisplayMemberPath="Value" />
+                    </modern:SimpleStackPanel>
+                </modern:SimpleStackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Notes">
+                <modern:SimpleStackPanel Spacing="8">
+                    <Border CornerRadius="8" Padding="14,10"
+                            Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="36" Height="36" CornerRadius="18" VerticalAlignment="Center"
+                                    Background="{DynamicResource SystemControlHighlightAccentBrush}">
+                                <ui:FontIcon Glyph="&#xE8D6;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                                             Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+                                <TextBlock Text="Special keys" FontWeight="SemiBold" />
+                                <TextBlock Text="The purple chord row (Ukulele, Lingering Euphonia) and the flat (b) keys (Vintage Lyre). Off: songs use the other keys only." TextWrapping="Wrap" Opacity="0.7" FontSize="12" />
+                            </StackPanel>
+                            <modern:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" MinWidth="0"
+                                                 OnContent="On" OffContent="Off" IsOn="{Binding UseSpecialKeys}" />
+                        </Grid>
+                    </Border>
+                    <Border CornerRadius="8" Padding="14,10"
+                            Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="36" Height="36" CornerRadius="18" VerticalAlignment="Center"
+                                    Background="{DynamicResource SystemControlHighlightAccentBrush}">
+                                <ui:FontIcon Glyph="&#xE8CB;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                                             Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+                                <TextBlock Text="Too high or too low notes" FontWeight="SemiBold" />
+                                <TextBlock Text="On: notes outside the instrument's range are moved by octaves so they still play. Off: only notes inside the range play." TextWrapping="Wrap" Opacity="0.7" FontSize="12" />
+                            </StackPanel>
+                            <modern:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" MinWidth="0"
+                                                 OnContent="On" OffContent="Off" IsOn="{Binding PlayOutOfRange}" />
+                        </Grid>
+                    </Border>
+                </modern:SimpleStackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Defaults for new songs">
+                <modern:SimpleStackPanel>
+                    <TextBlock TextWrapping="Wrap" Opacity="0.7"
+                               Text="Every song you add asks for these settings. Pressing Use defaults in that window uses the ones below. Each song keeps its own settings afterwards." />
+
+                    <modern:SimpleStackPanel Spacing="4">
+                        <TextBlock Text="Instrument" />
+                        <ComboBox
+                            HorizontalAlignment="Left" MinWidth="240" IsSynchronizedWithCurrentItem="False"
+                            ItemsSource="{Binding DefaultInstruments}"
+                            SelectedItem="{Binding DefaultInstrument}"
+                            DisplayMemberPath="Value">
+                            <ComboBox.GroupStyle>
+                                <GroupStyle>
+                                    <GroupStyle.HeaderTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                                       Opacity="0.7" Margin="10,8,0,2" />
+                                        </DataTemplate>
+                                    </GroupStyle.HeaderTemplate>
+                                </GroupStyle>
+                            </ComboBox.GroupStyle>
+                        </ComboBox>
+                    </modern:SimpleStackPanel>
+
+                    <modern:SimpleStackPanel Spacing="4">
+                        <TextBlock Text="Key" />
+                        <modern:ToggleSwitch
+                            IsOn="{Binding DefaultAutoKey}"
+                            OnContent="Find the best key for each song"
+                            OffContent="Use this key:" />
+                        <ComboBox
+                            HorizontalAlignment="Left" MinWidth="160"
+                            ItemsSource="{x:Static viewModels:SettingsPageViewModel.KeyOffsets}"
+                            SelectedValuePath="Key" DisplayMemberPath="Value"
+                            SelectedValue="{Binding DefaultKey}"
+                            IsEnabled="{Binding IsDefaultKeyFixed}" />
+                    </modern:SimpleStackPanel>
+
+                    <modern:SimpleStackPanel Spacing="4">
+                        <TextBlock Text="Transpose missing notes" />
+                        <ListBox
+                            Style="{StaticResource PillList}"
+                            ItemsSource="{x:Static viewModels:SettingsPageViewModel.TransposeShortNames}"
+                            SelectedItem="{Binding DefaultTranspose}"
+                            DisplayMemberPath="Value" />
+                    </modern:SimpleStackPanel>
+
+                    <modern:SimpleStackPanel Spacing="4">
+                        <TextBlock Text="Speed" />
+                        <modern:SimpleStackPanel Orientation="Horizontal">
+                            <ListBox
+                                Style="{StaticResource PillList}"
+                                ItemsSource="{x:Static viewModels:SettingsPageViewModel.SpeedPresets}"
+                                SelectedItem="{Binding SelectedSpeedPreset}"
+                                ItemStringFormat="{}{0}x" />
+                            <modern:NumberBox
+                                VerticalAlignment="Top"
+                                ToolTip="Type any speed, for example 0.9 or 1.1"
+                                Minimum="0.05" Maximum="4" SmallChange="0.05" LargeChange="0.25"
+                                Value="{Binding Speed, UpdateSourceTrigger=LostFocus}" />
+                            <TextBlock Text="x" VerticalAlignment="Top" Margin="0,6,0,0" />
+                        </modern:SimpleStackPanel>
+                    </modern:SimpleStackPanel>
+
+                    <modern:SimpleStackPanel Spacing="4">
+                        <TextBlock Text="Hold notes" />
+                        <modern:SimpleStackPanel Orientation="Horizontal">
+                            <ListBox
+                                Style="{StaticResource PillList}"
+                                ItemsSource="{x:Static viewModels:SettingsPageViewModel.HoldModeNames}"
+                                SelectedItem="{Binding SelectedHoldMode}"
+                                DisplayMemberPath="Value" />
+                            <modern:NumberBox
+                                VerticalAlignment="Top"
+                                ToolTip="How long every key is held, in milliseconds"
+                                Minimum="1" Maximum="10000" SmallChange="50" LargeChange="250"
+                                Value="{Binding HoldMilliseconds}"
+                                Visibility="{Binding IsFixedHold, Converter={x:Static s:BoolToVisibilityConverter.Instance}}" />
+                            <TextBlock Text="ms" VerticalAlignment="Top" Margin="0,6,0,0"
+                                       Visibility="{Binding IsFixedHold, Converter={x:Static s:BoolToVisibilityConverter.Instance}}" />
+                        </modern:SimpleStackPanel>
+                    </modern:SimpleStackPanel>
+
+                    <modern:SimpleStackPanel Orientation="Horizontal">
+                        <modern:ToggleSwitch
+                            Header="Merge nearby notes"
+                            IsOn="{Binding MergeNotes}" />
+
+                        <modern:NumberBox
+                            Header="Tolerance (ms)" IsEnabled="{Binding MergeNotes}"
+                            Value="{Binding MergeMilliseconds}" />
+                    </modern:SimpleStackPanel>
+
+                    <Button Command="{s:Action ResetSongDefaults}"
+                            ToolTip="Everything off, hold notes like the MIDI, speed 1x, key C3">
+                        Reset to start defaults
+                    </Button>
+                </modern:SimpleStackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Appearance">
+                <modern:SimpleStackPanel>
+                    <modern:SimpleStackPanel Spacing="4">
+                        <TextBlock Text="Mode" />
+                        <modern:RadioButtons
+                    SelectedItem="{Binding
+                        Source={x:Static modern:ThemeManager.Current}, Path=ApplicationTheme,
+                        Converter={StaticResource AppThemeConverter}}"
+                    SelectionChanged="{s:Action OnThemeChanged}"
+                    SelectedIndex="{Binding Default.AppTheme, Source={StaticResource Settings}}">
+                            <modern:RadioButtons.ItemsSource>
+                                <theme:AppThemes />
+                            </modern:RadioButtons.ItemsSource>
+                        </modern:RadioButtons>
+                    </modern:SimpleStackPanel>
+
+                    <modern:SimpleStackPanel Spacing="4">
+                        <TextBlock Text="Colour palette" />
+                        <ListBox
+                            Style="{StaticResource PillList}"
+                            ItemsSource="{x:Static viewModels:SettingsPageViewModel.Palettes}"
+                            SelectedItem="{Binding SelectedPalette}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="core:Palette">
+                                    <StackPanel Width="64">
+                                        <Border CornerRadius="4" Height="24" Width="56" ClipToBounds="True">
+                                            <UniformGrid Columns="3">
+                                                <Rectangle Fill="{Binding DarkBackgroundBrush}" />
+                                                <Rectangle Fill="{Binding DarkCardBrush}" />
+                                                <Rectangle Fill="{Binding DarkAccentBrush}" />
+                                            </UniformGrid>
+                                        </Border>
+                                        <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </modern:SimpleStackPanel>
+
+                    <!-- Custom palette: pick its colours like in Office -->
+                    <modern:SimpleStackPanel Orientation="Horizontal"
+                                             Visibility="{Binding IsCustomPalette, Converter={x:Static s:BoolToVisibilityConverter.Instance}}">
+                        <Button Command="{s:Action PickAccentColour}" ToolTip="Buttons, highlights and the play bar">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="14" Height="14" CornerRadius="3" Margin="0,0,6,0" Background="{Binding CustomAccentBrush}" />
+                                <TextBlock Text="Accent colour..." />
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{s:Action PickBackgroundColour}" ToolTip="The window colour behind everything">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="14" Height="14" CornerRadius="3" Margin="0,0,6,0" Background="{Binding CustomBackgroundBrush}" />
+                                <TextBlock Text="Background colour..." />
+                            </StackPanel>
+                        </Button>
+                    </modern:SimpleStackPanel>
+
+                    <TextBlock TextWrapping="Wrap" Opacity="0.7"
+                               Text="Pictures (top, middle and the Playlists column) are set in Customize, with the paintbrush on a playlist. These colours and the font are the All songs look; each playlist can change them in Customize." />
+                </modern:SimpleStackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Updates">
+                <modern:SimpleStackPanel>
+                    <modern:SimpleStackPanel Orientation="Horizontal">
+                        <TextBlock VerticalAlignment="Center"
+                                   Visibility="{Binding NeedsUpdate, Converter={x:Static s:BoolToVisibilityConverter.Instance}}">
+                            A new update is available:
+                            <Hyperlink NavigateUri="{Binding LatestVersion.Url}">
+                                <Run Text="{Binding LatestVersion.TagName}" /> -
+                                <Run Text="{Binding LatestVersion.Name}" />
+                            </Hyperlink>
+                        </TextBlock>
+                        <TextBlock VerticalAlignment="Center" Text="You're on the newest version."
+                                   Visibility="{Binding IsUpToDate, Converter={x:Static s:BoolToVisibilityConverter.Instance}}" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding UpdateString}"
+                                   Visibility="{Binding UpdateFailed, Converter={x:Static s:BoolToVisibilityConverter.Instance}}" />
+                        <Button Command="{s:Action CheckForUpdate}" ToolTip="Check again"
+                                Visibility="{Binding IsCheckingUpdate, Converter={x:Static s:BoolToVisibilityConverter.InverseInstance}}">
+                            <ui:FontIcon Glyph="&#xE72C;" FontFamily="Segoe MDL2 Assets" />
+                        </Button>
+                        <ui:ProgressRing
+                            IsIndeterminate="True" IsEnabled="{Binding IsCheckingUpdate}"
+                            Visibility="{Binding IsCheckingUpdate, Converter={x:Static s:BoolToVisibilityConverter.Instance}}" />
+                    </modern:SimpleStackPanel>
+
+                    <modern:ToggleSwitch Header="Automatically check updates" IsOn="{Binding AutoCheckUpdates}" />
+                </modern:SimpleStackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Location">
+                <modern:SimpleStackPanel Orientation="Horizontal">
+                    <Button Command="{s:Action SetLocation}" Background="Transparent">
+                        <ui:FontIcon Glyph="&#xE8E5;" FontFamily="Segoe MDL2 Assets" />
+                    </Button>
+                    <TextBlock Text="{x:Static viewModels:SettingsPageViewModel.GenshinLocationShown}"
+                               VerticalAlignment="Center" />
+                </modern:SimpleStackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Privacy">
+                <modern:SimpleStackPanel Margin="10" Spacing="4">
+                    <modern:ToggleSwitch Header="Hide file locations" OnContent="On" OffContent="Off"
+                                         IsOn="{Binding HideFileLocations}" />
+                    <TextBlock TextWrapping="Wrap" Opacity="0.7" FontSize="12"
+                               Text="On: songs only show their names, so screenshots and screen shares don't show your folders. Error messages always write your user folder as %USERPROFILE%." />
+                </modern:SimpleStackPanel>
+            </GroupBox>
+
+            <GroupBox Header="License">
+                <modern:SimpleStackPanel Margin="10">
+                    <TextBlock>
+                        © 2021 sabihoshi and © 2026 GunshipIntact, under the
+                        <Hyperlink NavigateUri="{Binding Default.LicenseUri, Source={StaticResource Settings}}">
+                            MIT License
+                        </Hyperlink>
+                        .
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap">
+                        This project uses third-party libraries or other resources that may be distributed under
+                        <Hyperlink
+                            NavigateUri="{Binding Default.ThirdPartyLicenseUri, Source={StaticResource Settings}}">
+                            different licenses
+                        </Hyperlink>
+                        .
+                    </TextBlock>
+                    <TextBlock Style="{DynamicResource BaseTextBlockStyle}">
+                        All rights reserved by © miHoYo Co., Ltd.
+                        This project is not affiliated nor endorsed by miHoYo.
+                        Genshin Impact™ and other properties belong to their respective owners.
+                    </TextBlock>
+                </modern:SimpleStackPanel>
+            </GroupBox>
+        </modern:SimpleStackPanel>
+    </ScrollViewer>
+</UserControl>

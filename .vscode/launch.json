@@ -10,9 +10,9 @@
             "request": "launch",
             "preLaunchTask": "build",
             // If you have changed target frameworks, make sure to update the program path.
-            "program": "${workspaceFolder}/GenshinLyreMidiPlayer.WPF/bin/Debug/netcoreapp3.1/GenshinLyreMidiPlayer.WPF.dll",
+            "program": "${workspaceFolder}/src/GunshipLyreMidiPlayer.WPF/bin/Debug/net10.0-windows/win-x64/GunshipLyreMidiPlayer.WPF.dll",
             "args": [],
-            "cwd": "${workspaceFolder}/GenshinLyreMidiPlayer.WPF",
+            "cwd": "${workspaceFolder}/src/GunshipLyreMidiPlayer.WPF",
             // For more information about the 'console' field, see https://aka.ms/VSCode-CS-LaunchJson-Console
             "console": "internalConsole",
             "stopAtEntry": false

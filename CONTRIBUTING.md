@@ -1,60 +1,63 @@
 # Contributing
-When contributing to this repository, please first discuss the change you wish to make via issue, email (sabihoshi.dev@gmail.com), or any other method with me or the maintainers of this repository before making a change.
 
-This project has a [Code of Conduct](CODE_OF_CONDUCT.md), please follow it in all your interactions with the project.
+Thanks for wanting to help! Bug reports, song problems, new instrument layouts and code are all welcome.
 
-## Pull Request Process
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) in all your interactions with the project.
 
-1. Do not include the build itself where the project is cleaned using `dotnet clean`.
-2. Update the README.md with details of changes to the project, new features, and others that are applicable.
-3. Increase the version number of the project and the README.md to the new version that this
-   Pull Request would represent. The versioning scheme we use is [SemVer](http://semver.org/).
-4. You may merge the Pull Request in once you have the the approval of the maintainers.
+## Reporting a problem
 
-## Build
-If you just want to run the program, there are precompiled releases that can be found in [here](https://github.com/sabihoshi/GenshinLyreMidiPlayer/releases).
+Open an [issue](https://github.com/GunshipIntact/GunshipLyreMidiPlayer/issues/new/choose) and pick **Bug report** or **Feature request**. If a song sounds wrong, attach the `.mid` file (zip it first) and say which instrument, key, transpose and speed you used.
+
+## Changing the code
+
+Before a big change, open an issue first so we can talk about it.
+
 ### Requirements
-* [Git](https://git-scm.com) for cloning the project
-* [.NET 5.0](https://dotnet.microsoft.com/download/dotnet/5.0) SDK
 
-#### Publish a single binary for Windows
+- Windows 10 or 11
+- [Git](https://git-scm.com)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- Optional: Visual Studio 2026, JetBrains Rider or VS Code
+
+### Build and run
+
 ```bat
-git clone https://github.com/sabihoshi/GenshinLyreMidiPlayer.git
-cd GenshinLyreMidiPlayer\GenshinLyreMidiPlayer
-
-dotnet publish -r win-x86 -c Release -o bin\publish --self-contained false -p:PublishSingleFile=true
-```
-> For other runtimes, visit the [RID Catalog](https://docs.microsoft.com/en-us/dotnet/core/rid-catalog) and change the runtime value.
-
-#### Build the project (not necessary if you published)
-```bat
-git clone https://github.com/sabihoshi/GenshinLyreMidiPlayer.git
-cd GenshinLyreMidiPlayer
-
+git clone https://github.com/GunshipIntact/GunshipLyreMidiPlayer.git
+cd GunshipLyreMidiPlayer
 dotnet build
+dotnet run --project src/GunshipLyreMidiPlayer.WPF
 ```
 
-#### Publish the project using defaults
+To make the same single exe that the releases have:
+
 ```bat
-git clone https://github.com/sabihoshi/GenshinLyreMidiPlayer.git
-cd GenshinLyreMidiPlayer
-
-dotnet publish
+dotnet publish src/GunshipLyreMidiPlayer.WPF -c Release -o .\portable
 ```
 
-### Notes
-If you want to build using the [.Net Core 3.1 SDK](https://dotnet.microsoft.com/download), you need to make a few changes to the project files.
+The program is then `portable\GunshipLyreMidiPlayer.exe`, with `LICENSE.txt` and `THIRD-PARTY-NOTICES.md` next to it.
 
-#### Project SDK
-Change the Project SDK of `GenshinLyreMidiPlayer.WPF.csproj` into `Microsoft.NET.Sdk.WindowsDesktop`.
-```diff
-- <Project Sdk="Microsoft.NET.Sdk">
-+ <Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
-```
+### Where things are
 
-### Language Version
-Change the `LangVersion` of both projects into `preview`.
-```diff
-- <LangVersion>latest</LangVersion>
-+ <LangVersion>preview</LangVersion>
-```
+| Folder | What's in it |
+| --- | --- |
+| `src/GunshipLyreMidiPlayer.WPF/Core` | Playing: instrument key layouts (`Keyboard.cs`), key presses (`LyrePlayer.cs`), fitting songs to an instrument (`NoteFitter.cs`), arranging for the Euphonia, Ukulele and Vintage Lyre (`Arranger.cs`), playlists and song settings |
+| `src/GunshipLyreMidiPlayer.WPF/ViewModels` | What each screen does (MVVM with [Stylet](https://github.com/canton7/Stylet)) |
+| `src/GunshipLyreMidiPlayer.WPF/Views` | The screens (XAML) |
+| `src/GunshipLyreMidiPlayer.Data` | Saved settings, the song library database and MIDI file loading |
+| `docs` | Longer explanations, such as [how songs are arranged](docs/how-it-works.md) |
+| `.github/workflows` | `build.yml` checks every push; `release.yml` builds a release when a version tag is pushed |
+
+### Pull requests
+
+1. Keep the change focused on one thing.
+2. Make sure `dotnet build` works.
+3. If users will notice the change, add it to [CHANGELOG.md](CHANGELOG.md) and the README.
+4. The maintainer reviews and merges it.
+
+## Making a release (maintainer)
+
+1. Raise `<Version>` in `src/GunshipLyreMidiPlayer.WPF/GunshipLyreMidiPlayer.WPF.csproj`. Versions are always 1.x: only the number after "1." goes up (1.0, 1.1, 1.2, ...). The window title follows it.
+2. Add the changes to [CHANGELOG.md](CHANGELOG.md).
+3. Push a tag with the same version, for example `v1.1`. GitHub Actions builds the program and attaches `GunshipMidiPlayer_v1.1_win-x64.zip` to a new release.
+
+By contributing, you agree that your work is released under the project's [MIT License](LICENSE).
