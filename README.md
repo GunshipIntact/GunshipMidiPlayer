@@ -27,13 +27,17 @@ Gunship MIDI Player is a rebuild of [Genshin Lyre MIDI Player](https://github.co
 1. Install the **[.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)**, once. If it's missing, the program shows a link to it when you open it.
 2. Download `GunshipMidiPlayer_..._win-x64.zip` from the [latest release][latest] and unzip it anywhere.
 3. Open `GunshipLyreMidiPlayer.exe`. No installation is needed.
-4. Add your `.mid` files (button, drag and drop, or a whole folder) and pick the instrument for each song.
+4. Add your `.mid` files (button, drag and drop, or a whole folder).
 
-   ![Adding songs and picking the instrument](docs/images/step-4-add-songs.png)
+   ![Adding songs](docs/images/step-4-add-songs.png)
 
-5. Open Genshin, take out the instrument, and press play in the player.
+5. Set the song settings. A window opens for the songs you added: pick the **instrument**, then the key (or **Auto key**), transpose, speed, hold notes and merge notes. Click **Add**, or **Use defaults** to skip this. You can change them later with Song settings or on the song's row.
 
-   ![Playing in Genshin](docs/images/step-5-play.png)
+   ![The song settings window](docs/images/step-5-song-settings.png)
+
+6. Open Genshin, take out the instrument, and press play in the player.
+
+   ![Playing in Genshin](docs/images/step-6-play.png)
 
 > **Windows SmartScreen:** the program isn't code-signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
 
