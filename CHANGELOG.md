@@ -6,6 +6,7 @@ All notable changes to Gunship MIDI Player. Versions are always 1.x: only the nu
 
 ### Fixed
 - Playlists (and each playlist's own look) were never saved, so they were gone after a restart. They are now saved every time you change them.
+- The update check now understands release tags written like `v.1.0` or `V1.0`.
 
 ## [1.0] - 2026-12
 
