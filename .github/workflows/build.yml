@@ -1,12 +1,13 @@
 name: Build
 
-# Checks that the program still builds for every push and pull request.
+# Builds the program on every push and pull request. Each run keeps the ready-to-run
+# program for 30 days: open the run under Actions and download "GunshipMidiPlayer-win-x64".
 # Releases are made by release.yml when a version tag is pushed.
 
 on:
   push:
-    branches: [ main ]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,5 +24,12 @@ jobs:
       with:
         dotnet-version: 10.0.x
 
-    - name: Build
-      run: dotnet build GunshipLyreMidiPlayer.sln -c Release
+    - name: Publish
+      run: dotnet publish src/GunshipLyreMidiPlayer.WPF -c Release -o portable
+
+    - name: Upload the program
+      uses: actions/upload-artifact@v4
+      with:
+        name: GunshipMidiPlayer-win-x64
+        path: portable/
+        retention-days: 30
