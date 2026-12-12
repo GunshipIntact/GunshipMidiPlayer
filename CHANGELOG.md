@@ -2,6 +2,11 @@
 
 All notable changes to Gunship MIDI Player. Versions are always 1.x: only the number after "1." goes up.
 
+## [1.1] - 2026-12
+
+### Fixed
+- Playlists (and each playlist's own look) were never saved, so they were gone after a restart. They are now saved every time you change them.
+
 ## [1.0] - 2026-12
 
 The first Gunship MIDI Player release: a rebuild of [Genshin Lyre MIDI Player](https://github.com/sabihoshi/GenshinLyreMidiPlayer) 4.0.5 by sabihoshi.
@@ -36,4 +41,5 @@ The first Gunship MIDI Player release: a rebuild of [Genshin Lyre MIDI Player](h
 ### Removed
 - Test mode (playing through the speakers), the start timer, the MIDI input device option and the transition style setting.
 
+[1.1]: https://github.com/GunshipIntact/GunshipLyreMidiPlayer/releases/tag/v1.1
 [1.0]: https://github.com/GunshipIntact/GunshipLyreMidiPlayer/releases/tag/v1.0

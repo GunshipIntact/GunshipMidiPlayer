@@ -7,7 +7,7 @@
         <AssemblyName>GunshipLyreMidiPlayer</AssemblyName>
         <StartupObject>GunshipLyreMidiPlayer.WPF.App</StartupObject>
         <ApplicationManifest>app.manifest</ApplicationManifest>
-        <Version>1.0</Version>
+        <Version>1.1</Version>
         <ApplicationIcon>app-icon.ico</ApplicationIcon>
         <Nullable>enable</Nullable>
         <RepositoryUrl>https://github.com/GunshipIntact/GunshipLyreMidiPlayer</RepositoryUrl>

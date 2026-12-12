@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using Stylet;
 
@@ -161,7 +162,15 @@ public static class PlaylistStore
         try
         {
             if (File.Exists(FilePath))
-                return JsonSerializer.Deserialize<List<UserPlaylist>>(File.ReadAllText(FilePath)) ?? new();
+            {
+                var saved = JsonSerializer.Deserialize<List<SavedPlaylist>>(File.ReadAllText(FilePath)) ?? new();
+                return saved.Select(p => new UserPlaylist
+                {
+                    Name  = p.Name ?? "New playlist",
+                    Paths = p.Paths ?? new(),
+                    Look  = p.Look
+                }).ToList();
+            }
         }
         catch (Exception)
         {
@@ -175,12 +184,22 @@ public static class PlaylistStore
     {
         try
         {
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(playlists,
-                new JsonSerializerOptions { WriteIndented = true }));
+            // Saved as plain records: UserPlaylist itself can't be turned into JSON, because its
+            // base class (Stylet's PropertyChangedBase) has a dispatcher property that JSON can't hold.
+            var saved = playlists.Select(p => new SavedPlaylist(p.Name, p.Paths, p.Look)).ToList();
+            var json  = JsonSerializer.Serialize(saved, new JsonSerializerOptions { WriteIndented = true });
+
+            // Write to a temporary file first, so a crash mid-write can't wipe the playlists.
+            var temp = FilePath + ".tmp";
+            File.WriteAllText(temp, json);
+            File.Move(temp, FilePath, true);
         }
         catch (Exception)
         {
             // Not being able to save shouldn't crash playback.
         }
     }
+
+    /// <summary>How one playlist is stored in playlists.json.</summary>
+    private record SavedPlaylist(string? Name, List<string>? Paths, PlaylistLook? Look);
 }
