@@ -1,0 +1,40 @@
+name: Bug report
+description: Something doesn't work or sounds wrong
+labels: [ bug ]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown in the window title, e.g. 1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: instrument
+    attributes:
+      label: Instrument
+      options:
+        - Windsong Lyre
+        - Floral Zither
+        - Vintage Lyre
+        - Leaping Spirit Piano
+        - Harmonic Keys
+        - Ukulele
+        - Lingering Euphonia
+        - Nightwind Horn
+        - Vodyanitsa
+        - Not about an instrument
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: song
+    attributes:
+      label: Song
+      description: If it's about how a song sounds, attach the .mid file (zip it first) and say which settings you used (key, transpose, speed).

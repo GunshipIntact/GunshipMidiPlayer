@@ -59,8 +59,8 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-sabihoshi.dev@gmail.com.
+reported to the maintainer, [GunshipIntact](https://github.com/GunshipIntact), by opening
+an issue or contacting them through GitHub.
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the
