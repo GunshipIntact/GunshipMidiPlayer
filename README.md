@@ -33,30 +33,6 @@ Gunship MIDI Player is a rebuild of [Genshin Lyre MIDI Player](https://github.co
 
 Press **Esc** to stop and **Shift+Enter** to resume, even while Genshin is in front. Both keys can be changed in Settings.
 
-## Instruments
-
-The key layouts and the details are in [How it works](docs/how-it-works.md).
-
-Nine instruments in four groups. Instruments in a group use the same keys and play the same way.
-
-- **Three rows of 7:** Floral Zither, Harmonic Keys, Leaping Spirit Piano, Windsong Lyre. Three octaves of plain notes, C3 to B5.
-
-  ![Three rows of 7 key layout](docs/images/instruments/three-rows-of-7.png)
-
-- **Two rows of 7:** Nightwind Horn, Vodyanitsa. Two octaves of plain notes, C3 to B4. The bottom row isn't used.
-
-  ![Two rows of 7 key layout](docs/images/instruments/two-rows-of-7.png)
-
-- **Chord keyboards:** Lingering Euphonia, Ukulele. Two rows of notes plus a purple row of chord keys.
-
-  ![Chord keyboard key layout](docs/images/instruments/chord-keyboards.png)
-
-- **Flat-key lyre:** Vintage Lyre. Three rows of 7 with flat (b) keys.
-
-  ![Vintage Lyre key layout](docs/images/instruments/flat-key-lyre.png)
-
-The Lingering Euphonia, Ukulele and Vintage Lyre can't play every note of a song, so the player arranges songs for them the way a musician would: the melody on top, a bass note on chord changes, and the purple chord key only when the harmony really changes. On the other instruments, songs are moved by whole octaves so every note lands on a key.
-
 ## Features
 
 - **Every instrument:** Windsong Lyre, Floral Zither, Vintage Lyre, Leaping Spirit Piano, Harmonic Keys, Ukulele, Lingering Euphonia, Nightwind Horn and Vodyanitsa.
@@ -97,6 +73,30 @@ The original player was made for the Windsong Lyre in 2021–2022. Here's how it
 | Download size | About 200 MB | About 22 MB, with the .NET 10 Desktop Runtime installed once |
 | Saved library and settings | Lost after an update or a moved exe | Kept in `%LocalAppData%\GunshipMidiPlayer` |
 | Test mode, start timer, MIDI input device, transition style | Included | Removed |
+
+## Instruments
+
+The key layouts and the details are in [How it works](docs/how-it-works.md).
+
+Nine instruments in four groups. Instruments in a group use the same keys and play the same way.
+
+- **Three rows of 7:** Floral Zither, Harmonic Keys, Leaping Spirit Piano, Windsong Lyre. Three octaves of plain notes, C3 to B5.
+
+  ![Three rows of 7 key layout](docs/images/instruments/three-rows-of-7.png)
+
+- **Two rows of 7:** Nightwind Horn, Vodyanitsa. Two octaves of plain notes, C3 to B4. The bottom row isn't used.
+
+  ![Two rows of 7 key layout](docs/images/instruments/two-rows-of-7.png)
+
+- **Chord keyboards:** Lingering Euphonia, Ukulele. Two rows of notes plus a purple row of chord keys.
+
+  ![Chord keyboard key layout](docs/images/instruments/chord-keyboards.png)
+
+- **Flat-key lyre:** Vintage Lyre. Three rows of 7 with flat (b) keys.
+
+  ![Vintage Lyre key layout](docs/images/instruments/flat-key-lyre.png)
+
+The Lingering Euphonia, Ukulele and Vintage Lyre can't play every note of a song, so the player arranges songs for them the way a musician would: the melody on top, a bass note on chord changes, and the purple chord key only when the harmony really changes. On the other instruments, songs are moved by whole octaves so every note lands on a key.
 
 ## Can this get me banned?
 
