@@ -12,7 +12,6 @@ Gunship MIDI Player is a rebuild of [Genshin Lyre MIDI Player](https://github.co
 
 ## **[Download the latest version](https://github.com/GunshipIntact/GunshipLyreMidiPlayer/releases/latest)**
 
-![Gunship MIDI Player main window]
 
 <a id="screenshots"></a>
 <details>
