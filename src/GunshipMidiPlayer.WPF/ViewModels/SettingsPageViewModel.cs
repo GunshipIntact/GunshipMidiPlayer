@@ -848,7 +848,7 @@ public class SettingsPageViewModel : Screen, IHasPagePicture
     {
         var client = new HttpClient();
         var request = new HttpRequestMessage(HttpMethod.Get,
-            "https://api.github.com/repos/GunshipIntact/GunshipLyreMidiPlayer/releases");
+            "https://api.github.com/repos/GunshipIntact/GunshipMidiPlayer/releases");
 
         var productInfo = new ProductInfoHeaderValue("GunshipMidiPlayer", ProgramVersion.ToString());
         request.Headers.UserAgent.Add(productInfo);

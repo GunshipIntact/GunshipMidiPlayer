@@ -2,7 +2,7 @@
 
 Gunship MIDI Player is based on [Genshin Lyre MIDI Player](https://github.com/sabihoshi/GenshinLyreMidiPlayer) by sabihoshi (MIT License, see [LICENSE](LICENSE)). It uses the libraries below, which have their own licenses. The release zip includes this file next to the program.
 
-If a notice is missing, please [open an issue](https://github.com/GunshipIntact/GunshipLyreMidiPlayer/issues).
+If a notice is missing, please [open an issue](https://github.com/GunshipIntact/GunshipMidiPlayer/issues).
 
 | Library | Copyright | License |
 | --- | --- | --- |

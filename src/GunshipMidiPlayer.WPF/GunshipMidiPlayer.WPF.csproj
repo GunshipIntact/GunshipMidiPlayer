@@ -10,7 +10,7 @@
         <Version>1.1</Version>
         <ApplicationIcon>app-icon.ico</ApplicationIcon>
         <Nullable>enable</Nullable>
-        <RepositoryUrl>https://github.com/GunshipIntact/GunshipLyreMidiPlayer</RepositoryUrl>
+        <RepositoryUrl>https://github.com/GunshipIntact/GunshipMidiPlayer</RepositoryUrl>
         <Authors>GunshipIntact, sabihoshi</Authors>
         <Product>Gunship MIDI Player</Product>
         <Company />

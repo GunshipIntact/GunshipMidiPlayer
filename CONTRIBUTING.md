@@ -6,7 +6,7 @@ Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) in all your interactions
 
 ## Reporting a problem
 
-Open an [issue](https://github.com/GunshipIntact/GunshipLyreMidiPlayer/issues/new/choose) and pick **Bug report** or **Feature request**. If a song sounds wrong, attach the `.mid` file (zip it first) and say which instrument, key, transpose and speed you used.
+Open an [issue](https://github.com/GunshipIntact/GunshipMidiPlayer/issues/new/choose) and pick **Bug report** or **Feature request**. If a song sounds wrong, attach the `.mid` file (zip it first) and say which instrument, key, transpose and speed you used.
 
 ## Changing the code
 
@@ -22,8 +22,8 @@ Before a big change, open an issue first so we can talk about it.
 ### Build and run
 
 ```bat
-git clone https://github.com/GunshipIntact/GunshipLyreMidiPlayer.git
-cd GunshipLyreMidiPlayer
+git clone https://github.com/GunshipIntact/GunshipMidiPlayer.git
+cd GunshipMidiPlayer
 dotnet build
 dotnet run --project src/GunshipMidiPlayer.WPF
 ```

@@ -5,7 +5,7 @@ All notable changes to Gunship MIDI Player. Versions are always 1.x: only the nu
 ## [Unreleased]
 
 ### Changed
-- The program and its code are renamed from GunshipLyreMidiPlayer to GunshipMidiPlayer. The program is now `GunshipMidiPlayer.exe`; your library, playlists, looks and settings are brought over on the first start.
+- The program and its code are renamed from GunshipLyreMidiPlayer to GunshipMidiPlayer. The program is now `GunshipMidiPlayer.exe`; your library, playlists, looks and settings are brought over on the first start. Links and update checks use the renamed GunshipIntact/GunshipMidiPlayer repository.
 - The **High / low notes** switch is greyed out on the Ukulele, Lingering Euphonia and Vintage Lyre, where it can't change anything, and its description now explains that it only affects the few notes still out of reach after songs are fitted by octaves.
 
 ## [1.1] - 2026-12
@@ -48,5 +48,5 @@ The first Gunship MIDI Player release: a rebuild of [Genshin Lyre MIDI Player](h
 ### Removed
 - Test mode (playing through the speakers), the start timer, the MIDI input device option and the transition style setting.
 
-[1.1]: https://github.com/GunshipIntact/GunshipLyreMidiPlayer/releases/tag/v1.1
-[1.0]: https://github.com/GunshipIntact/GunshipLyreMidiPlayer/releases/tag/v1.0
+[1.1]: https://github.com/GunshipIntact/GunshipMidiPlayer/releases/tag/v1.1
+[1.0]: https://github.com/GunshipIntact/GunshipMidiPlayer/releases/tag/v1.0

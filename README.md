@@ -10,7 +10,7 @@ Now with a music-player style library with playlists, themes and per-song settin
 
 Gunship MIDI Player is a rebuild of [Genshin Lyre MIDI Player](https://github.com/sabihoshi/GenshinLyreMidiPlayer) by [sabihoshi](https://github.com/sabihoshi). See [What's new compared to the original](#whats-new-compared-to-the-original).
 
-## **[Download the latest version](https://github.com/GunshipIntact/GunshipLyreMidiPlayer/releases/latest)**
+## **[Download the latest version](https://github.com/GunshipIntact/GunshipMidiPlayer/releases/latest)**
 
 
 <a id="screenshots"></a>
@@ -35,7 +35,7 @@ Gunship MIDI Player is a rebuild of [Genshin Lyre MIDI Player](https://github.co
 
 1. Install the **[.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)**, once. If it's missing, the program shows a link to it when you open it.
 
-2. Download `GunshipMidiPlayer_..._win-x64.zip` from the [latest release](https://github.com/GunshipIntact/GunshipLyreMidiPlayer/releases/latest) and unzip it anywhere.
+2. Download `GunshipMidiPlayer_..._win-x64.zip` from the [latest release](https://github.com/GunshipIntact/GunshipMidiPlayer/releases/latest) and unzip it anywhere.
 
 3. Open `GunshipMidiPlayer.exe`.
 
@@ -159,7 +159,7 @@ Use it at your own risk. This is a third-party tool that sends key presses to th
 <details>
 <summary><h2>Build it yourself</h2></summary>
 
-You only need this if you want to change the code. Players should use the [release](https://github.com/GunshipIntact/GunshipLyreMidiPlayer/releases/latest). The steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
+You only need this if you want to change the code. Players should use the [release](https://github.com/GunshipIntact/GunshipMidiPlayer/releases/latest). The steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 </details>
 
