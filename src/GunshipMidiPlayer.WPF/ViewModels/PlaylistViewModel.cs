@@ -11,6 +11,7 @@ using GunshipMidiPlayer.WPF.ModernWPF;
 using GunshipMidiPlayer.WPF.ModernWPF.Errors;
 using JetBrains.Annotations;
 using Melanchall.DryWetMidi.Core;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Win32;
 using ModernWpf;
 using ModernWpf.Controls;
@@ -412,6 +413,166 @@ public class PlaylistViewModel : Screen, IHasPagePicture
         }
 
         RefreshPlaylist();
+    }
+
+    /// <summary>Songs in the library whose file can't be found. They aren't shown until they're found.</summary>
+    public List<History> MissingSongs { get; } = new();
+
+    /// <summary>
+    ///     Loads the library when the program starts. Songs whose file was moved, renamed or deleted
+    ///     are listed in one window first (unless the user said "Don't show again" for all of them).
+    /// </summary>
+    public async Task LoadLibrary(IEnumerable<History> library)
+    {
+        var all = library.ToList();
+        MissingSongs.Clear();
+        MissingSongs.AddRange(all.Where(h => !System.IO.File.Exists(h.Path)));
+
+        // Songs that are back (or gone from the library) don't need to stay quiet anymore.
+        var quiet = Core.MissingSongs.LoadQuiet();
+        quiet.IntersectWith(MissingSongs.Select(h => h.Path));
+        Core.MissingSongs.SaveQuiet(quiet);
+
+        if (Core.MissingSongs.ShouldAsk(MissingSongs.Select(h => h.Path), quiet))
+            await ShowMissingSongs(quiet);
+
+        // A song found at a place that was already in the library was dropped (its Id is cleared).
+        await AddFiles(all.Where(h => !MissingSongs.Contains(h) && h.Id != Guid.Empty));
+    }
+
+    /// <summary>Settings > Missing songs: shows the window again, even after "Don't show again".</summary>
+    public async Task FindMissingSongs()
+    {
+        if (MissingSongs.Count == 0)
+        {
+            await new ContentDialog
+            {
+                Title           = "No missing songs",
+                Content         = "Every song is where it should be.",
+                CloseButtonText = "OK"
+            }.ShowAsync();
+            return;
+        }
+
+        var before = MissingSongs.ToList();
+        await ShowMissingSongs(Core.MissingSongs.LoadQuiet());
+
+        // Found songs go back into the list, in the order they had. (A song found at a place
+        // that was already in the list isn't added twice.)
+        var found = before.Where(h => !MissingSongs.Contains(h) && h.Id != Guid.Empty).ToList();
+        if (found.Count == 0) return;
+
+        await AddFiles(found);
+        ShuffledTracks = new(SortedTracks.OrderBy(_ => Guid.NewGuid()));
+        RefreshPlaylist();
+    }
+
+    private async Task ShowMissingSongs(ISet<string> quiet)
+    {
+        var model = new MissingSongsDialogViewModel(
+            MissingSongs.Select(h => h.Path), quiet, _main.SettingsView.HideFileLocations);
+
+        var dialog = new ContentDialog
+        {
+            Title               = MissingSongs.Count == 1 ? "A song can't be found" : $"{MissingSongs.Count} songs can't be found",
+            Content             = _ioc.Get<IViewManager>().CreateAndBindViewForModelIfNecessary(model),
+            PrimaryButtonText   = "Browse...",
+            SecondaryButtonText = "Don't show again",
+            CloseButtonText     = "Ignore",
+            DefaultButton       = ContentDialogButton.Primary
+        };
+
+        // Browse... keeps the window open, so the user sees what was found.
+        // Once every song is found, it becomes Done.
+        dialog.PrimaryButtonClick += (_, args) =>
+        {
+            if (model.AllFound) return;
+            args.Cancel = true;
+            model.Browse();
+        };
+        model.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is not (nameof(MissingSongsDialogViewModel.AllFound)
+                or nameof(MissingSongsDialogViewModel.AnyFound))) return;
+
+            if (model.AllFound)
+            {
+                dialog.PrimaryButtonText   = "Done";
+                dialog.SecondaryButtonText = string.Empty;
+                dialog.CloseButtonText     = string.Empty;
+            }
+            else if (model.AnyFound)
+            {
+                dialog.SecondaryButtonText = "Don't show the rest again";
+                dialog.CloseButtonText     = "Ignore the rest";
+            }
+        };
+
+        var result = await dialog.ShowAsync();
+
+        // Songs that were found are moved, whichever button closed the window.
+        foreach (var (oldPath, newPath) in model.Found)
+        {
+            if (MissingSongs.FirstOrDefault(h => h.Path == oldPath) is { } history)
+                await MoveSong(history, newPath);
+        }
+
+        // Don't show again: quiet until a different song goes missing.
+        var stillMissing = model.StillMissing.ToList();
+        if (result == ContentDialogResult.Secondary)
+            quiet.UnionWith(stillMissing);
+        quiet.IntersectWith(stillMissing);
+        Core.MissingSongs.SaveQuiet(quiet);
+    }
+
+    /// <summary>
+    ///     A song's file was found somewhere else. Its library entry, playlists, saved order and
+    ///     settings all follow it. If the new file is already in the library, the old entry is dropped.
+    /// </summary>
+    private async Task MoveSong(History history, string newPath)
+    {
+        var oldPath = history.Path;
+        MissingSongs.Remove(history);
+
+        await using var db = _ioc.Get<LyreContext>();
+        var duplicate = await db.History.AnyAsync(h => h.Id != history.Id && h.Path == newPath)
+            || Tracks.Any(t => t.Path.Equals(newPath, StringComparison.OrdinalIgnoreCase));
+
+        if (duplicate)
+        {
+            db.History.Remove(history);
+            await db.SaveChangesAsync();
+            newPath = Tracks.FirstOrDefault(t => t.Path.Equals(newPath, StringComparison.OrdinalIgnoreCase))?.Path ?? newPath;
+            history.Path = newPath;
+            history.Id   = Guid.Empty;
+        }
+        else
+        {
+            history.Path = newPath;
+            db.History.Update(history);
+            await db.SaveChangesAsync();
+            SongSettings.Rename(oldPath, newPath);
+        }
+
+        foreach (var playlist in UserPlaylists)
+        {
+            var paths = playlist.Paths
+                .Select(p => p.Equals(oldPath, StringComparison.OrdinalIgnoreCase) ? newPath : p)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            playlist.Paths.Clear();
+            playlist.Paths.AddRange(paths);
+            playlist.Refresh();
+        }
+        SavePlaylists();
+
+        var order = PlaylistStore.LoadLibraryOrder();
+        if (order.Any(p => p.Equals(oldPath, StringComparison.OrdinalIgnoreCase)))
+        {
+            PlaylistStore.SaveLibraryOrder(order
+                .Select(p => p.Equals(oldPath, StringComparison.OrdinalIgnoreCase) ? newPath : p)
+                .Distinct(StringComparer.OrdinalIgnoreCase));
+        }
     }
 
     public async Task ClearPlaylist()

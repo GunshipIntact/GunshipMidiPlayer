@@ -447,6 +447,10 @@ public class SettingsPageViewModel : Screen, IHasPagePicture
         }
     }
 
+    /// <summary>Settings > Missing songs: shows the missing songs window again.</summary>
+    [UsedImplicitly]
+    public Task FindMissingSongs() => Playlist.FindMissingSongs();
+
     public async Task LocationMissing()
     {
         var dialog = new ContentDialog

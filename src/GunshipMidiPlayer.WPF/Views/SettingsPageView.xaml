@@ -408,6 +408,19 @@
                 </modern:SimpleStackPanel>
             </GroupBox>
 
+            <GroupBox Header="Missing songs">
+                <modern:SimpleStackPanel Margin="10" Spacing="4">
+                    <Button Command="{s:Action FindMissingSongs}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:FontIcon Glyph="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="0,0,8,0" />
+                            <TextBlock Text="Find missing songs..." />
+                        </StackPanel>
+                    </Button>
+                    <TextBlock TextWrapping="Wrap" Opacity="0.7" FontSize="12"
+                               Text="Songs whose file was moved, renamed or deleted are left out of the list. This finds them again, also after you picked Don't show again." />
+                </modern:SimpleStackPanel>
+            </GroupBox>
+
             <GroupBox Header="Privacy">
                 <modern:SimpleStackPanel Margin="10" Spacing="4">
                     <modern:ToggleSwitch Header="Hide file locations" OnContent="On" OffContent="Off"
