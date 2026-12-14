@@ -164,7 +164,8 @@ public class MainWindowViewModel : Conductor<IScreen>
 
         _hotkeys = new GlobalHotkeys { Pressed = OnHotkey };
 
-        if (!await SettingsView.TryGetLocationAsync()) _ = SettingsView.LocationMissing();
+        // Waited for, so the missing songs window below doesn't open on top of it.
+        if (!await SettingsView.TryGetLocationAsync()) await SettingsView.LocationMissing();
         if (SettingsView.AutoCheckUpdates)
         {
             _ = SettingsView.CheckForUpdate()
@@ -172,6 +173,6 @@ public class MainWindowViewModel : Conductor<IScreen>
         }
 
         await using var db = _ioc.Get<LyreContext>();
-        await PlaylistView.AddFiles(db.History);
+        await PlaylistView.LoadLibrary(db.History.ToList());
     }
 }

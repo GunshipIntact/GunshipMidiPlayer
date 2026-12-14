@@ -82,4 +82,12 @@ public static class SongSettings
     }
 
     public static void Remove(string path) => Songs.Remove(path);
+
+    /// <summary>A song's file was moved: its settings follow it, unless the new place already has its own.</summary>
+    public static void Rename(string oldPath, string newPath)
+    {
+        if (!Songs.TryGetValue(oldPath, out var info)) return;
+        Songs.Remove(oldPath);
+        Set(newPath, Songs.TryGetValue(newPath, out var existing) ? existing : info);
+    }
 }
