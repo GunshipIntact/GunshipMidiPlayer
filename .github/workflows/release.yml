@@ -23,7 +23,7 @@ jobs:
         dotnet-version: 10.0.x
 
     - name: Publish
-      run: dotnet publish src/GunshipLyreMidiPlayer.WPF -c Release -o .\portable
+      run: dotnet publish src/GunshipMidiPlayer.WPF -c Release -o .\portable
 
     - name: Zip release
       shell: bash

@@ -1,0 +1,370 @@
+﻿<ui:UiWindow
+	x:Class="GunshipMidiPlayer.WPF.Views.MainWindowView"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008" mc:Ignorable="d"
+
+	xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+	xmlns:modern="http://schemas.modernwpf.com/2019"
+
+	xmlns:s="https://github.com/canton7/Stylet"
+
+	xmlns:pages="clr-namespace:GunshipMidiPlayer.WPF.Views"
+	xmlns:modernWpf="clr-namespace:GunshipMidiPlayer.WPF.ModernWPF"
+	xmlns:viewModels="clr-namespace:GunshipMidiPlayer.WPF.ViewModels"
+	xmlns:core="clr-namespace:GunshipMidiPlayer.WPF.Core"
+
+	d:DataContext="{d:DesignInstance Type=viewModels:MainWindowViewModel}"
+
+	Title="{Binding Title}" Height="820" Width="1150" MinWidth="820" MinHeight="560"
+	Topmost="{Binding SettingsView.AlwaysOnTop}"
+	FontFamily="{Binding SettingsView.AppFontFamily}"
+	Background="{Binding SettingsView.WindowBackground}" ExtendsContentIntoTitleBar="True"
+	WindowBackdropType="None" WindowCornerPreference="Round" WindowStartupLocation="CenterScreen">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+			<RowDefinition Height="Auto" />
+		</Grid.RowDefinitions>
+
+		<!-- The theme colour behind the whole window (the window's own background isn't painted by its frame) -->
+		<Rectangle Grid.Row="0" Grid.RowSpan="3" Fill="{Binding SettingsView.WindowBackground}" />
+
+		<ui:TitleBar Grid.Row="0" Title="{Binding Title}" Icon="pack://application:,,,/app-icon.png">
+			<ui:TitleBar.Header>
+				<modern:SimpleStackPanel Margin="200,0,0,0" Orientation="Horizontal">
+					<ui:Hyperlink
+						VerticalAlignment="Center" Command="{s:Action NavigateToSettings}"
+						Visibility="{Binding ShowUpdate, Converter={x:Static s:BoolToVisibilityConverter.Instance}}">
+						Update available
+					</ui:Hyperlink>
+					<ui:AutoSuggestBox
+						MinWidth="220" MaxWidth="280" PlaceholderText="Search songs..."
+						TextChanged="{s:Action SearchSong}" ItemsSource="{Binding PlaylistView.TrackTitles}"
+						Text="{Binding PlaylistView.FilterText}" />
+					<ToggleButton
+						VerticalAlignment="Center"
+						IsChecked="{Binding SettingsView.AlwaysOnTop}"
+						ToolTip="Keep the player on top of other windows">
+						<ui:FontIcon Glyph="&#xE718;" FontFamily="Segoe MDL2 Assets" />
+					</ToggleButton>
+				</modern:SimpleStackPanel>
+			</ui:TitleBar.Header>
+			<ui:TitleBar.Tray>
+				<ui:NotifyIcon FocusOnLeftClick="True" MenuOnRightClick="True" TooltipText="Gunship MIDI Player">
+					<ui:NotifyIcon.Menu>
+                        <ContextMenu>
+                            <!-- ReSharper disable Xaml.RedundantResource -->
+                            <ui:MenuItem Command="{s:Action PlayPause, Target=PlaylistView}" Header="Play" SymbolIcon="Play16" />
+                            <ui:MenuItem Command="{s:Action Next}" Header="Next" SymbolIcon="Next16" />
+                            <!-- ReSharper restore Xaml.RedundantResource -->
+						</ContextMenu>
+					</ui:NotifyIcon.Menu>
+				</ui:NotifyIcon>
+			</ui:TitleBar.Tray>
+		</ui:TitleBar>
+
+		<!-- Drop .mid files (or folders with them) anywhere here to add them -->
+		<Grid Grid.Row="1" AllowDrop="True" Background="Transparent"
+		      DragOver="{s:Action OnFilesDragOver}" Drop="{s:Action OnFilesDropped}">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="220" />
+				<ColumnDefinition Width="*" />
+			</Grid.ColumnDefinitions>
+
+
+			<!-- Playlists column, like a music app's library sidebar. Picture 3 sits behind it, dimmed. -->
+			<Grid Grid.Column="0" Margin="8,0,8,0">
+			<Border CornerRadius="8" Background="{ui:ThemeResource ControlFillColorDefaultBrush}" />
+			<Border CornerRadius="8" modernWpf:Fade.On="{Binding SettingsView.SideImage}">
+				<Border.Background>
+					<ImageBrush ImageSource="{Binding SettingsView.SideImage}" Stretch="UniformToFill" />
+				</Border.Background>
+			</Border>
+			<Border CornerRadius="8" Background="{Binding SettingsView.WindowBackground}"
+			        Opacity="{Binding SettingsView.SideDimOpacity}"
+			        Visibility="{Binding SettingsView.HasSideImage, Converter={x:Static s:BoolToVisibilityConverter.Instance}}" />
+			<Border Padding="8">
+				<Grid>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto" />
+						<RowDefinition Height="Auto" />
+						<RowDefinition Height="*" />
+						<RowDefinition Height="Auto" />
+					</Grid.RowDefinitions>
+
+					<DockPanel Grid.Row="0" Margin="6,2,0,6">
+						<Button DockPanel.Dock="Right" Background="Transparent" ToolTip="New playlist"
+						        s:View.ActionTarget="{Binding PlaylistView}" Command="{s:Action NewPlaylist}">
+							<ui:FontIcon Glyph="&#xE710;" FontFamily="Segoe MDL2 Assets" />
+						</Button>
+						<TextBlock Text="Playlists" FontWeight="SemiBold" VerticalAlignment="Center" />
+					</DockPanel>
+
+					<Button Grid.Row="1" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+					        Background="Transparent" Command="{s:Action ShowAllSongs}">
+						<StackPanel Orientation="Horizontal">
+							<ui:FontIcon Glyph="&#xE8D6;" FontFamily="Segoe MDL2 Assets" Margin="0,0,10,0" />
+							<TextBlock Text="{Binding PlaylistView.LibraryName}" TextTrimming="CharacterEllipsis" />
+						</StackPanel>
+					</Button>
+
+					<ListBox Grid.Row="2" Margin="0,6,0,0" Background="Transparent"
+					         ItemsSource="{Binding PlaylistView.UserPlaylists}"
+					         SelectedItem="{Binding PlaylistView.SelectedPlaylist}"
+					         SelectionChanged="{s:Action NavigateToPlaylist}"
+					         modernWpf:ListReorder.Command="{Binding PlaylistView.PlaylistReorderCommand}">
+						<ListBox.ItemTemplate>
+							<DataTemplate>
+								<StackPanel Background="Transparent" ToolTip="Drag up or down to change the order">
+									<TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+									<TextBlock FontSize="11" Opacity="0.7" Text="{Binding Count, StringFormat={}{0} songs}" />
+								</StackPanel>
+							</DataTemplate>
+						</ListBox.ItemTemplate>
+					</ListBox>
+
+					<!-- Bottom left: the other pages, Settings and light / dark -->
+					<StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,6,0,0">
+						<Button Background="Transparent" Command="{s:Action ShowSongTracks}" ToolTip="Song tracks: pick which MIDI tracks play">
+							<ui:FontIcon Glyph="&#xE8FD;" FontFamily="Segoe MDL2 Assets" />
+						</Button>
+						<Button Background="Transparent" Margin="4,0,0,0" Command="{s:Action ShowSheet}" ToolTip="Sheet">
+							<ui:FontIcon Glyph="&#xE736;" FontFamily="Segoe MDL2 Assets" />
+						</Button>
+						<Button Background="Transparent" Margin="4,0,0,0" Command="{s:Action NavigateToSettings}" ToolTip="Settings">
+							<ui:FontIcon Glyph="&#xE713;" FontFamily="Segoe MDL2 Assets" />
+						</Button>
+						<Button Background="Transparent" Margin="4,0,0,0" Command="{s:Action ToggleTheme}" ToolTip="Light / dark">
+							<ui:FontIcon Glyph="&#xE793;" FontFamily="Segoe MDL2 Assets" />
+						</Button>
+					</StackPanel>
+				</Grid>
+			</Border>
+			</Grid>
+
+			<!-- The page. Picture 2 sits behind it, dimmed. -->
+			<Grid Grid.Column="1">
+				<Border CornerRadius="8,0,0,0" Background="{ui:ThemeResource ControlFillColorDefaultBrush}" />
+				<Border CornerRadius="8,0,0,0" modernWpf:Fade.On="{Binding SettingsView.MiddleImage}">
+					<Border.Background>
+						<ImageBrush ImageSource="{Binding SettingsView.MiddleImage}" Stretch="UniformToFill" />
+					</Border.Background>
+				</Border>
+				<Border CornerRadius="8,0,0,0" Background="{Binding SettingsView.WindowBackground}"
+				        Opacity="{Binding SettingsView.MiddleDimOpacity}"
+				        Visibility="{Binding SettingsView.HasMiddleImage, Converter={x:Static s:BoolToVisibilityConverter.Instance}}" />
+				<modernWpf:AnimatedContentControl Margin="12" s:View.Model="{Binding ActiveItem}" />
+			</Grid>
+
+			<!-- Customize panel, opened with the paintbrush on any page -->
+			<Border Grid.Column="0" Grid.ColumnSpan="2" Width="340" HorizontalAlignment="Right"
+			        Margin="0,0,8,0" CornerRadius="8" Padding="16" BorderThickness="1"
+			        BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+			        Background="{Binding SettingsView.WindowBackground}"
+			        s:View.ActionTarget="{Binding SettingsView}"
+			        Visibility="{Binding SettingsView.IsCustomizing, Converter={x:Static s:BoolToVisibilityConverter.Instance}}">
+				<ScrollViewer VerticalScrollBarVisibility="Auto">
+					<modern:SimpleStackPanel Spacing="14">
+						<DockPanel>
+							<Button DockPanel.Dock="Right" Command="{s:Action CloseCustomize}" ToolTip="Close">
+								<ui:FontIcon Glyph="&#xE711;" FontFamily="Segoe MDL2 Assets" />
+							</Button>
+							<TextBlock Text="{Binding SettingsView.CustomizeTitle}" FontSize="20" FontWeight="SemiBold"
+							           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+						</DockPanel>
+
+						<!-- Every playlist has its own look, starting from All songs' -->
+						<Border CornerRadius="8" Padding="12,8"
+						        Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
+							<modern:SimpleStackPanel Spacing="8">
+								<TextBlock TextWrapping="Wrap" FontSize="12" Text="{Binding SettingsView.OwnLookText}" />
+								<Button Command="{s:Action ResetLook}"
+								        Visibility="{Binding SettingsView.HasOwnLook, Converter={x:Static s:BoolToVisibilityConverter.Instance}}">
+									Use All songs' look again
+								</Button>
+							</modern:SimpleStackPanel>
+						</Border>
+
+						<modern:SimpleStackPanel Spacing="6">
+							<TextBlock Text="Theme colour" FontWeight="SemiBold" />
+							<ListBox Background="Transparent" BorderThickness="0"
+							         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+							         ItemsSource="{x:Static viewModels:SettingsPageViewModel.Palettes}"
+							         SelectedItem="{Binding SettingsView.SelectedPalette}">
+								<ListBox.ItemsPanel>
+									<ItemsPanelTemplate>
+										<WrapPanel />
+									</ItemsPanelTemplate>
+								</ListBox.ItemsPanel>
+								<ListBox.ItemTemplate>
+									<DataTemplate DataType="core:Palette">
+										<StackPanel Width="60">
+											<Border CornerRadius="4" Height="22" Width="52" ClipToBounds="True">
+												<UniformGrid Columns="3">
+													<Rectangle Fill="{Binding DarkBackgroundBrush}" />
+													<Rectangle Fill="{Binding DarkCardBrush}" />
+													<Rectangle Fill="{Binding DarkAccentBrush}" />
+												</UniformGrid>
+											</Border>
+											<TextBlock Text="{Binding Name}" FontSize="11" HorizontalAlignment="Center" Margin="0,3,0,0" />
+										</StackPanel>
+									</DataTemplate>
+								</ListBox.ItemTemplate>
+							</ListBox>
+							<!-- Custom palette: pick its colours like in Office -->
+							<modern:SimpleStackPanel Orientation="Horizontal" Spacing="6"
+							                         Visibility="{Binding SettingsView.IsCustomPalette, Converter={x:Static s:BoolToVisibilityConverter.Instance}}">
+								<Button Command="{s:Action PickAccentColour}" ToolTip="Buttons, highlights and the play bar">
+									<StackPanel Orientation="Horizontal">
+										<Border Width="14" Height="14" CornerRadius="3" Margin="0,0,6,0" Background="{Binding SettingsView.CustomAccentBrush}" />
+										<TextBlock Text="Accent colour..." />
+									</StackPanel>
+								</Button>
+								<Button Command="{s:Action PickBackgroundColour}" ToolTip="The window colour behind everything">
+									<StackPanel Orientation="Horizontal">
+										<Border Width="14" Height="14" CornerRadius="3" Margin="0,0,6,0" Background="{Binding SettingsView.CustomBackgroundBrush}" />
+										<TextBlock Text="Background colour..." />
+									</StackPanel>
+								</Button>
+							</modern:SimpleStackPanel>
+						</modern:SimpleStackPanel>
+
+						<modern:SimpleStackPanel Spacing="6">
+							<TextBlock Text="Font" FontWeight="SemiBold" />
+							<ComboBox MinWidth="0" HorizontalAlignment="Stretch"
+							          ItemsSource="{x:Static viewModels:SettingsPageViewModel.FontNames}"
+							          SelectedItem="{Binding SettingsView.AppFont}">
+								<ComboBox.ItemTemplate>
+									<DataTemplate>
+										<TextBlock Text="{Binding}" FontFamily="{Binding}" />
+									</DataTemplate>
+								</ComboBox.ItemTemplate>
+							</ComboBox>
+						</modern:SimpleStackPanel>
+
+						<modern:SimpleStackPanel Spacing="6">
+							<TextBlock Text="Pictures" FontWeight="SemiBold" />
+							<StackPanel Margin="0,0,0,10">
+									<TextBlock Text="Top picture" FontWeight="SemiBold" />
+									<TextBlock Text="The banner at the top of the page" Opacity="0.7" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4" />
+									<modern:SimpleStackPanel Orientation="Horizontal" Spacing="6">
+										<Button Command="{s:Action ChangePagePicture}">Choose picture...</Button>
+										<Button Command="{s:Action RemovePagePicture}" Content="{Binding SettingsView.RemovePictureText}" />
+									</modern:SimpleStackPanel>
+									<DockPanel Margin="0,4,0,0">
+										<TextBlock Text="Opacity" VerticalAlignment="Center" Margin="0,0,8,0" />
+										<TextBlock DockPanel.Dock="Right" Width="36" TextAlignment="Right" VerticalAlignment="Center"
+										           Text="{Binding SettingsView.TopOpacity}" />
+										<Slider Minimum="0" Maximum="100" SmallChange="1" LargeChange="10" IsSnapToTickEnabled="True" TickFrequency="1"
+										        Value="{Binding SettingsView.TopOpacity}" />
+									</DockPanel>
+								</StackPanel>
+							<StackPanel Margin="0,0,0,10">
+									<TextBlock Text="Middle picture" FontWeight="SemiBold" />
+									<TextBlock Text="Behind the page and the song list" Opacity="0.7" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4" />
+									<modern:SimpleStackPanel Orientation="Horizontal" Spacing="6">
+										<Button Command="{s:Action ChooseMiddlePicture}">Choose picture...</Button>
+										<Button Command="{s:Action RemoveMiddlePicture}" Content="{Binding SettingsView.RemovePictureText}" />
+									</modern:SimpleStackPanel>
+									<DockPanel Margin="0,4,0,0">
+										<TextBlock Text="Opacity" VerticalAlignment="Center" Margin="0,0,8,0" />
+										<TextBlock DockPanel.Dock="Right" Width="36" TextAlignment="Right" VerticalAlignment="Center"
+										           Text="{Binding SettingsView.MiddleOpacity}" />
+										<Slider Minimum="0" Maximum="100" SmallChange="1" LargeChange="10" IsSnapToTickEnabled="True" TickFrequency="1"
+										        Value="{Binding SettingsView.MiddleOpacity}" />
+									</DockPanel>
+								</StackPanel>
+							<StackPanel Margin="0,0,0,10">
+									<TextBlock Text="Side picture" FontWeight="SemiBold" />
+									<TextBlock Text="Behind the Playlists column, down to the 4 icons" Opacity="0.7" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4" />
+									<modern:SimpleStackPanel Orientation="Horizontal" Spacing="6">
+										<Button Command="{s:Action ChooseSidePicture}">Choose picture...</Button>
+										<Button Command="{s:Action RemoveSidePicture}" Content="{Binding SettingsView.RemovePictureText}" />
+									</modern:SimpleStackPanel>
+									<DockPanel Margin="0,4,0,0">
+										<TextBlock Text="Opacity" VerticalAlignment="Center" Margin="0,0,8,0" />
+										<TextBlock DockPanel.Dock="Right" Width="36" TextAlignment="Right" VerticalAlignment="Center"
+										           Text="{Binding SettingsView.SideOpacity}" />
+										<Slider Minimum="0" Maximum="100" SmallChange="1" LargeChange="10" IsSnapToTickEnabled="True" TickFrequency="1"
+										        Value="{Binding SettingsView.SideOpacity}" />
+									</DockPanel>
+								</StackPanel>
+						</modern:SimpleStackPanel>
+					</modern:SimpleStackPanel>
+				</ScrollViewer>
+			</Border>
+		</Grid>
+
+		<!-- Now playing bar -->
+		<Grid Grid.Row="2" Height="84" Margin="12,6" s:View.ActionTarget="{Binding PlayerView}">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="260" />
+				<ColumnDefinition Width="*" />
+				<ColumnDefinition Width="300" />
+			</Grid.ColumnDefinitions>
+
+			<StackPanel Grid.Column="0" VerticalAlignment="Center">
+				<TextBlock FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+				           Text="{Binding PlaylistView.OpenedFile.Title, Mode=OneWay, FallbackValue=Nothing playing}" />
+				<TextBlock FontSize="12" Opacity="0.7" TextTrimming="CharacterEllipsis">
+					<Run Text="{Binding SettingsView.SelectedInstrument.Value, Mode=OneWay}" /> ·
+					<Run Text="{Binding SettingsView.Key, Mode=OneWay}" />
+				</TextBlock>
+			</StackPanel>
+
+			<StackPanel Grid.Column="1" VerticalAlignment="Center">
+				<modern:SimpleStackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+					<Button s:View.ActionTarget="{Binding PlaylistView}" Command="{s:Action ToggleShuffle}" ToolTip="Shuffle">
+						<ui:FontIcon Glyph="&#xE14B;" FontFamily="Segoe MDL2 Assets"
+						             Foreground="{Binding PlaylistView.ShuffleStateColor}" />
+					</Button>
+					<Button Command="{s:Action Previous}" IsHitTestVisible="{Binding PlayerView.CanHitPrevious}" ToolTip="Previous">
+						<ui:FontIcon Glyph="&#xE892;" FontFamily="Segoe MDL2 Assets" />
+					</Button>
+					<Button Command="{s:Action PlayPause}" IsHitTestVisible="{Binding PlayerView.CanHitPlayPause}" ToolTip="Play / pause">
+						<ui:FontIcon Glyph="{Binding PlayerView.PlayPauseIcon}" FontFamily="Segoe MDL2 Assets" FontSize="22" />
+					</Button>
+					<Button Command="{s:Action Next}" IsHitTestVisible="{Binding PlayerView.CanHitNext}" ToolTip="Next">
+						<ui:FontIcon Glyph="&#xE893;" FontFamily="Segoe MDL2 Assets" />
+					</Button>
+					<Button s:View.ActionTarget="{Binding PlaylistView}" Command="{s:Action ToggleLoop}" ToolTip="Repeat">
+						<ui:FontIcon Glyph="{Binding PlaylistView.LoopStateString}" FontFamily="Segoe MDL2 Assets" />
+					</Button>
+				</modern:SimpleStackPanel>
+
+				<Grid Margin="0,4,0,0">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="Auto" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="Auto" />
+					</Grid.ColumnDefinitions>
+					<TextBlock Grid.Column="0" FontSize="12" VerticalAlignment="Center"
+					           Text="{Binding PlayerView.CurrentTime, StringFormat=m\\:ss}" />
+					<Slider Grid.Column="1" Margin="10,0"
+					        IsMoveToPointEnabled="True"
+					        IsEnabled="{Binding PlayerView.CanHitPlayPause}"
+					        Value="{Binding PlayerView.SongPosition}"
+					        Maximum="{Binding PlayerView.MaximumTime.TotalSeconds}" />
+					<TextBlock Grid.Column="2" FontSize="12" VerticalAlignment="Center"
+					           Text="{Binding PlayerView.MaximumTime, StringFormat=m\\:ss}" />
+				</Grid>
+			</StackPanel>
+
+			<modern:SimpleStackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6"
+			                         HorizontalAlignment="Right" VerticalAlignment="Center">
+				<Border CornerRadius="10" Padding="8,2" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+					<TextBlock FontSize="12" Text="{Binding PlayerView.CurrentSpeed, StringFormat={}{0}x}" />
+				</Border>
+				<Border CornerRadius="10" Padding="8,2" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+					<TextBlock FontSize="12">Stop: <Run Text="{Binding SettingsView.StopHotkeyText, Mode=OneWay}" /></TextBlock>
+				</Border>
+				<Border CornerRadius="10" Padding="8,2" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+					<TextBlock FontSize="12">Resume: <Run Text="{Binding SettingsView.ResumeHotkeyText, Mode=OneWay}" /></TextBlock>
+				</Border>
+			</modern:SimpleStackPanel>
+		</Grid>
+	</Grid>
+</ui:UiWindow>
