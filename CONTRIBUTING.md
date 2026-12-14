@@ -25,25 +25,25 @@ Before a big change, open an issue first so we can talk about it.
 git clone https://github.com/GunshipIntact/GunshipLyreMidiPlayer.git
 cd GunshipLyreMidiPlayer
 dotnet build
-dotnet run --project src/GunshipLyreMidiPlayer.WPF
+dotnet run --project src/GunshipMidiPlayer.WPF
 ```
 
 To make the same single exe that the releases have:
 
 ```bat
-dotnet publish src/GunshipLyreMidiPlayer.WPF -c Release -o .\portable
+dotnet publish src/GunshipMidiPlayer.WPF -c Release -o .\portable
 ```
 
-The program is then `portable\GunshipLyreMidiPlayer.exe`, with `LICENSE.txt` and `THIRD-PARTY-NOTICES.md` next to it.
+The program is then `portable\GunshipMidiPlayer.exe`, with `LICENSE.txt` and `THIRD-PARTY-NOTICES.md` next to it.
 
 ### Where things are
 
 | Folder | What's in it |
 | --- | --- |
-| `src/GunshipLyreMidiPlayer.WPF/Core` | Playing: instrument key layouts (`Keyboard.cs`), key presses (`LyrePlayer.cs`), fitting songs to an instrument (`NoteFitter.cs`), arranging for the Euphonia, Ukulele and Vintage Lyre (`Arranger.cs`), playlists and song settings |
-| `src/GunshipLyreMidiPlayer.WPF/ViewModels` | What each screen does (MVVM with [Stylet](https://github.com/canton7/Stylet)) |
-| `src/GunshipLyreMidiPlayer.WPF/Views` | The screens (XAML) |
-| `src/GunshipLyreMidiPlayer.Data` | Saved settings, the song library database and MIDI file loading |
+| `src/GunshipMidiPlayer.WPF/Core` | Playing: instrument key layouts (`Keyboard.cs`), key presses (`LyrePlayer.cs`), fitting songs to an instrument (`NoteFitter.cs`), arranging for the Euphonia, Ukulele and Vintage Lyre (`Arranger.cs`), playlists and song settings |
+| `src/GunshipMidiPlayer.WPF/ViewModels` | What each screen does (MVVM with [Stylet](https://github.com/canton7/Stylet)) |
+| `src/GunshipMidiPlayer.WPF/Views` | The screens (XAML) |
+| `src/GunshipMidiPlayer.Data` | Saved settings, the song library database and MIDI file loading |
 | `docs` | Longer explanations, such as [how songs are arranged](docs/how-it-works.md) |
 | `.github/workflows` | `build.yml` checks every push; `release.yml` builds a release when a version tag is pushed |
 
@@ -56,7 +56,7 @@ The program is then `portable\GunshipLyreMidiPlayer.exe`, with `LICENSE.txt` and
 
 ## Making a release (maintainer)
 
-1. Raise `<Version>` in `src/GunshipLyreMidiPlayer.WPF/GunshipLyreMidiPlayer.WPF.csproj`. Versions are always 1.x: only the number after "1." goes up (1.0, 1.1, 1.2, ...). The window title follows it.
+1. Raise `<Version>` in `src/GunshipMidiPlayer.WPF/GunshipMidiPlayer.WPF.csproj`. Versions are always 1.x: only the number after "1." goes up (1.0, 1.1, 1.2, ...). The window title follows it.
 2. Add the changes to [CHANGELOG.md](CHANGELOG.md).
 3. Push a tag with the same version, for example `v1.1`. GitHub Actions builds the program and attaches `GunshipMidiPlayer_v1.1_win-x64.zip` to a new release.
 

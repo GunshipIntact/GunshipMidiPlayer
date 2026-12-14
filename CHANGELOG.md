@@ -5,6 +5,7 @@ All notable changes to Gunship MIDI Player. Versions are always 1.x: only the nu
 ## [Unreleased]
 
 ### Changed
+- The program and its code are renamed from GunshipLyreMidiPlayer to GunshipMidiPlayer. The program is now `GunshipMidiPlayer.exe`; your library, playlists, looks and settings are brought over on the first start.
 - The **High / low notes** switch is greyed out on the Ukulele, Lingering Euphonia and Vintage Lyre, where it can't change anything, and its description now explains that it only affects the few notes still out of reach after songs are fitted by octaves.
 
 ## [1.1] - 2026-12

@@ -37,7 +37,7 @@ Gunship MIDI Player is a rebuild of [Genshin Lyre MIDI Player](https://github.co
 
 2. Download `GunshipMidiPlayer_..._win-x64.zip` from the [latest release](https://github.com/GunshipIntact/GunshipLyreMidiPlayer/releases/latest) and unzip it anywhere.
 
-3. Open `GunshipLyreMidiPlayer.exe`.
+3. Open `GunshipMidiPlayer.exe`.
 
 4. Add your `.mid` files (button, drag and drop, or a whole folder).
 
