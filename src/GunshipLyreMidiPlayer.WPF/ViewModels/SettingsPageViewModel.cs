@@ -116,6 +116,12 @@ public class SettingsPageViewModel : Screen, IHasPagePicture
     /// <summary>Move notes that are too high or too low into range. Off = skip them. On by default.</summary>
     public bool PlayOutOfRange { get; set; } = Keyboard.PlayOutOfRange = Settings.PlayOutOfRange;
 
+    /// <summary>
+    ///     Ukulele, Lingering Euphonia and Vintage Lyre get a full arrangement that always puts every
+    ///     note on a key, so "Too high or too low notes" changes nothing there and is greyed out.
+    /// </summary>
+    public bool CanChangeOutOfRange => !Arranger.Arranges(SelectedInstrument.Key);
+
     /// <summary>How often the purple chord keys are strummed (Ukulele, Lingering Euphonia).</summary>
     public static Dictionary<NoteFitter.ChordStyle, string> ChordStyleNames { get; } = new()
     {

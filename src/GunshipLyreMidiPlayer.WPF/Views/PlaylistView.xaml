@@ -175,7 +175,8 @@
                     </ToggleButton>
                     <ToggleButton Style="{StaticResource QuickPill}" HorizontalAlignment="Right" Margin="0,6,0,0"
                                   IsChecked="{Binding AppSettings.PlayOutOfRange}"
-                                  ToolTip="Move notes outside the instrument's range by octaves so they still play">
+                                  ToolTip="On: notes still too high or too low after fitting are moved by octaves so they play. Off: they are skipped. Has no effect on Ukulele, Lingering Euphonia and Vintage Lyre, which always fit every note."
+                                  IsEnabled="{Binding AppSettings.CanChangeOutOfRange}">
                         <StackPanel Orientation="Horizontal">
                             <ui:FontIcon Glyph="&#xE8CB;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" />
                             <TextBlock Text="High / low notes" />

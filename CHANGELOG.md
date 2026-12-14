@@ -2,6 +2,11 @@
 
 All notable changes to Gunship MIDI Player. Versions are always 1.x: only the number after "1." goes up.
 
+## [Unreleased]
+
+### Changed
+- The **High / low notes** switch is greyed out on the Ukulele, Lingering Euphonia and Vintage Lyre, where it can't change anything, and its description now explains that it only affects the few notes still out of reach after songs are fitted by octaves.
+
 ## [1.1] - 2026-12
 
 ### Fixed

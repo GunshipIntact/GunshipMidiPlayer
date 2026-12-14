@@ -198,10 +198,11 @@
                             </Border>
                             <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
                                 <TextBlock Text="Too high or too low notes" FontWeight="SemiBold" />
-                                <TextBlock Text="On: notes outside the instrument's range are moved by octaves so they still play. Off: only notes inside the range play." TextWrapping="Wrap" Opacity="0.7" FontSize="12" />
+                                <TextBlock Text="Songs are always moved up or down by whole octaves to suit the instrument. This decides what happens to the few notes still out of reach after that. On: they are moved by octaves so they play. Off: they are skipped. Ukulele, Lingering Euphonia and Vintage Lyre always fit every note, so it is greyed out for them." TextWrapping="Wrap" Opacity="0.7" FontSize="12" />
                             </StackPanel>
                             <modern:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" MinWidth="0"
-                                                 OnContent="On" OffContent="Off" IsOn="{Binding PlayOutOfRange}" />
+                                                 OnContent="On" OffContent="Off" IsOn="{Binding PlayOutOfRange}"
+                                                 IsEnabled="{Binding CanChangeOutOfRange}" />
                         </Grid>
                     </Border>
                 </modern:SimpleStackPanel>
