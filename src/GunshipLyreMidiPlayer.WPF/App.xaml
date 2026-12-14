@@ -50,6 +50,7 @@
                 <Setter Property="Foreground" Value="White" />
                 <Setter Property="Cursor" Value="Hand" />
                 <Setter Property="FontSize" Value="12" />
+                <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ToggleButton">
@@ -64,6 +65,10 @@
                                 </Trigger>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="Chip" Property="Opacity" Value="0.85" />
+                                </Trigger>
+                                <!-- Greyed out where the setting can't change anything -->
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Chip" Property="Opacity" Value="0.4" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
